@@ -138,7 +138,7 @@
 `--color-text-error` は `#f3f3f3` の上では 4.5:1 にわずかに届かない。エラー文は白か `#f9f9f9` の上に出す。
 
 **用途**:
-- `--color-text-primary`: 本文、見出し
+- `--color-text-primary`: 本文、見出し、フォーカスリング（[`components.md`](./components.md#7-フォーカスリング) を参照）
 - `--color-text-secondary`: サブテキスト、説明文
 - `--color-text-tertiary`: キャプション、補足情報
 - `--color-text-unpainted`: 色の付いた背景の上の白い文字。ブランド色の上では基準を満たさない（[5.1](#51-コントラスト比) を参照）
@@ -176,7 +176,7 @@
 **用途**:
 - `--color-button-primary`: お問い合わせの送信ボタン、ページネーションの現在のページ。どちらも白い文字を載せていて、2.03:1 で基準を満たさない
 
-**`ButtonLink` の色**: `ButtonLink` は色の変数を使わず、値を CSS に直接書いている（primary は `#ff9a56` → `#ffd9a0` のグラデーション、secondary は `#4ecdc4`、outline と text は `#ff6b6b`。dark だけは `--color-text-primary`）。パレットの変数を変えても `ButtonLink` の色は変わらない。
+**`ButtonLink` の色**: `ButtonLink` は各バリエーションの色を、変数を使わず CSS に直接書いている（primary は `#ff9a56` → `#ffd9a0` のグラデーション、secondary は `#4ecdc4`、outline と text は `#ff6b6b`）。変数を使っているのは、dark の背景とフォーカスリング（どちらも `--color-text-primary`）だけ。パレットの変数を変えても、`ButtonLink` のボタンの色は変わらない。
 
 ---
 
@@ -375,9 +375,11 @@
 | ページの地の色（`#f9f9f9`） | `--color-border`（`#ddd`） | 1.29:1 | 満たさない |
 | 白（`#fff`） | `--color-primary`（`#f5a623`） | 2.03:1 | 満たさない |
 | 白（`#fff`） | `--color-primary-text`（`#b35c00`） | 4.72:1 | 満たす |
-| 白（`#fff`） | `--color-text-primary`（`#333`） | 12.63:1 | 満たす |
+| 白（`#fff`） | `--color-text-primary`（`#333`、フォーカスリング） | 12.63:1 | 満たす |
+| `--color-bg-secondary`（`#f3f3f3`） | `--color-text-primary`（`#333`、フォーカスリング） | 11.39:1 | 満たす |
+| `--color-primary`（`#f5a623`） | `--color-text-primary`（`#333`、フォーカスリング） | 6.23:1 | 満たす |
 
-1.4.11 が 3:1 を求めるのは、入力欄の枠やフォーカスリングのように、部品の範囲や状態を見分けるのに必要な線。区切り線のような装飾には求めない。お問い合わせの入力欄の枠（`--color-border`）と、モバイルメニューのフォーカスリング（`--color-primary`）は、現在この基準に届いていない。
+1.4.11 が 3:1 を求めるのは、入力欄の枠やフォーカスリングのように、部品の範囲や状態を見分けるのに必要な線。区切り線のような装飾には求めない。フォーカスリングは `--color-text-primary` で描く（[`components.md`](./components.md#7-フォーカスリング) を参照）。`--color-primary` はリングにも使わない。お問い合わせの入力欄の枠（`--color-border`）は、現在この基準に届いていない。
 
 ---
 
