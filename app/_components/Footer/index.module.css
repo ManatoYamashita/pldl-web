@@ -64,7 +64,7 @@
 
 .ctaButton:hover {
   background: #fff;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .brDesktop {
@@ -165,7 +165,7 @@
 }
 
 .navLink:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* SNS（右カラム） */
@@ -238,7 +238,7 @@
 }
 
 .legalLink:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ===========================
