@@ -35,9 +35,10 @@
 
 **用途**:
 - プライマリボタン（CTA）
-- リンクのホバー状態
-- アクセントとして強調したい要素
+- 線・アイコン・背景などの飾り
 - Footerの背景色
+
+リンクのホバー、見出しの強調語、番号など、オレンジの文字は `--color-primary-text` にする（[5.2 ブランド色と文字](#52-ブランド色と文字)）。
 
 ---
 
@@ -50,6 +51,8 @@
 --color-secondary-light: #7EDAD5;   /* ライトターコイズ - ホバー時など */
 --color-secondary-dark: #3BB5AC;    /* ダークターコイズ - アクティブ状態 */
 ```
+
+白地とのコントラストは 1.63〜2.50:1 で、文字色には使わない。ターコイズは背景や線に使い、その上の文字は `--color-text-primary` にする。
 
 **用途**:
 - セカンダリボタン
@@ -75,7 +78,7 @@
 - セクション背景のバリエーション
 - 装飾的なグラデーションオーバーレイ
 
-**注意**: 黄色背景の場合、テキストは `--color-text-primary`（暗い色）を使用してコントラストを確保すること。
+**注意**: 白地とのコントラストは 1.15〜1.45:1 で、文字色には使わない。黄色背景の場合、テキストは `--color-text-primary`（暗い色）を使用してコントラストを確保すること。
 
 ---
 
@@ -88,6 +91,8 @@
 --color-accent-green: #6EE7B7;      /* ミントグリーン */
 --color-accent-orange: #FDBA74;     /* ピーチオレンジ */
 ```
+
+白地とのコントラストは 1.52〜2.72:1 で、文字色には使わない。
 
 **用途**:
 - カテゴリタグの色分け（その他の分類）
@@ -102,17 +107,19 @@
 **ウォーム＆ナチュラル系** - 温かみと優しさを演出
 
 ```css
---color-bg-main: #FFFEF9;           /* ウォームホワイト - メイン背景 */
---color-bg-secondary: #FFF8E7;      /* クリームイエロー - セクション背景 */
---color-bg-tertiary: #F0FDFA;       /* ライトミント - セクション背景（バリエーション） */
---color-bg-code: #F9FAFB;           /* コード背景 */
+--color-bg-main: #fffef9;           /* ウォームホワイト - カード・セクションの背景 */
+--color-bg-secondary: #f3f3f3;      /* ライトグレー - セクション・カードの背景 */
+--color-bg-tertiary: #f9f9f9;       /* オフホワイト */
+--color-bg-code: #fafafa;           /* コード背景 */
 ```
 
 **用途**:
-- `--color-bg-main`: body の背景、カードの背景
-- `--color-bg-secondary`: セクション背景（交互配置）
-- `--color-bg-tertiary`: セクション背景（交互配置）
+- `--color-bg-main`: カードの背景、セクション背景
+- `--color-bg-secondary`: セクション背景（交互配置）、カードの背景。サイトでいちばん濃い背景
+- `--color-bg-tertiary`: セクション背景
 - `--color-bg-code`: コードブロックの背景
+
+ページの地の色は `#f9f9f9`（`app/layout.module.css` の body）。本文の多くは白（`#fff`）の `Sheet` の上に置く。
 
 ---
 
@@ -152,15 +159,26 @@
 **グレー系** - 境界を明確にしつつ優しい印象
 
 ```css
---color-border-dark: #4A5568;       /* ダークボーダー - 強調 */
---color-border: #E2E8F0;            /* 標準ボーダー - カード、入力フィールド */
---color-border-light: #F7FAFC;      /* ライトボーダー - 微細な区切り */
+--color-border-dark: #333;          /* ダークボーダー - 強調 */
+--color-border: #ddd;               /* 標準ボーダー - 区切り線、カード */
+--color-border-light: #f3f3f3;      /* ライトボーダー - 微細な区切り */
+--color-border-input: #888;         /* 入力欄の枠 */
 ```
 
 **用途**:
-- `--color-border-dark`: 強調したいボーダー（フォーカス時など）
-- `--color-border`: カード、入力フィールド、テーブルのボーダー
+- `--color-border-dark`: 強調したいボーダー
+- `--color-border`: 区切り線、カード、テーブルのボーダー
 - `--color-border-light`: セクション間の微細な区切り
+- `--color-border-input`: 入力欄（テキスト・テキストエリア・セレクト・ファイル選択）の枠
+
+**コントラスト**: 入力欄は範囲を示すのが枠だけなので、枠と隣の色のコントラストが 3:1 以上必要（WCAG 1.4.11）。`--color-border`（`#ddd`）では届かないため、入力欄には `--color-border-input` を使う。`--color-border` は、区切り線や、文字があって枠が無くても分かる部品（カテゴリのボタンなど）にだけ使う。
+
+| 変数 | 白（`#fff`） | `#f9f9f9` | `#f3f3f3` |
+|---|---|---|---|
+| `--color-border`（`#ddd`） | 1.36:1 | 1.29:1 | 1.22:1 |
+| `--color-border-input`（`#888`） | 3.54:1 | 3.37:1 | 3.19:1 |
+
+`#888` は、ファイル選択のボタンのホバー時の背景（`#f3f3f3`）の上でも、余裕を持って 3:1 を超える値。
 
 ---
 
@@ -221,57 +239,58 @@
 
 ## 3. CSS変数の完全定義
 
-`app/globals.css` の `:root` セクションに以下を追加します。
+`app/globals.css` の `:root` で定義しているカラー変数（コメントは省略）。
 
 ```css
 :root {
   /* プライマリカラー */
-  --color-primary: #F5A623;
-  --color-primary-light: #F7B84D;
-  --color-primary-dark: #D48B1A;
-  --color-primary-text: #B35C00;
+  --color-primary: #f5a623;
+  --color-primary-light: #f7b84d;
+  --color-primary-dark: #d48b1a;
+  --color-primary-text: #b35c00;
 
   /* セカンダリカラー */
-  --color-secondary: #4ECDC4;
-  --color-secondary-light: #7EDAD5;
-  --color-secondary-dark: #3BB5AC;
+  --color-secondary: #4ecdc4;
+  --color-secondary-light: #7edad5;
+  --color-secondary-dark: #3bb5ac;
 
   /* ターシャリカラー */
-  --color-tertiary: #FFE66D;
-  --color-tertiary-light: #FFF09A;
-  --color-tertiary-dark: #EDD75F;
+  --color-tertiary: #ffe66d;
+  --color-tertiary-light: #fff09a;
+  --color-tertiary-dark: #edd75f;
 
   /* アクセントカラー */
-  --color-accent-purple: #A78BFA;
-  --color-accent-green: #6EE7B7;
-  --color-accent-orange: #FDBA74;
+  --color-accent-purple: #a78bfa;
+  --color-accent-green: #6ee7b7;
+  --color-accent-orange: #fdba74;
 
   /* 背景カラー */
-  --color-bg-main: #FFFEF9;
-  --color-bg-secondary: #FFF8E7;
-  --color-bg-tertiary: #F0FDFA;
-  --color-bg-code: #F9FAFB;
+  --color-bg-main: #fffef9;
+  --color-bg-secondary: #f3f3f3;
+  --color-bg-tertiary: #f9f9f9;
+  --color-bg-code: #fafafa;
 
   /* テキストカラー */
-  --color-text-primary: #2D3748;
-  --color-text-secondary: #718096;
-  --color-text-tertiary: #A0AEC0;
-  --color-text-unpainted: #FFFFFF;
-  --color-text-error: #F56565;
+  --color-text-primary: #333;
+  --color-text-secondary: #666;
+  --color-text-tertiary: #6e6e6e;
+  --color-text-unpainted: #fff;
+  --color-text-error: #d32f2f;
 
   /* ボーダーカラー */
-  --color-border-dark: #4A5568;
-  --color-border: #E2E8F0;
-  --color-border-light: #F7FAFC;
+  --color-border-dark: #333;
+  --color-border: #ddd;
+  --color-border-light: #f3f3f3;
+  --color-border-input: #888;
 
   /* ボタンカラー */
-  --color-button-primary: #F5A623;
-  --color-button-secondary: #4ECDC4;
-  --color-current: #FFF8E7;
+  --color-button-primary: #f5a623;
+  --color-button-secondary: #4ecdc4;
+  --color-current: #fff8e7;
 }
 ```
 
-**合計**: 27個のカラー変数
+**合計**: 29個のカラー変数（互換用の旧変数名 `--color-text-main` などを除く）
 
 ---
 
@@ -375,27 +394,27 @@
 ```css
 /* セクション1 */
 .section1 {
-  background: var(--color-bg-main); /* #FFFEF9 */
+  background: var(--color-bg-main); /* #fffef9 */
 }
 
 /* セクション2 */
 .section2 {
-  background: var(--color-bg-secondary); /* #FFF8E7 */
+  background: var(--color-bg-secondary); /* #f3f3f3 */
 }
 
 /* セクション3 */
 .section3 {
-  background: var(--color-bg-tertiary); /* #F0FDFA */
+  background: var(--color-bg-tertiary); /* #f9f9f9 */
 }
 
 /* セクション4 */
 .section4 {
-  background: var(--color-bg-main); /* #FFFEF9 */
+  background: var(--color-bg-main); /* #fffef9 */
 }
 ```
 
 **視覚的効果**:
-- ウォームホワイト → クリームイエロー → ライトミント → ウォームホワイト の繰り返し
+- ウォームホワイト → ライトグレー → オフホワイト → ウォームホワイト の繰り返し
 - 微妙な色の変化で視覚的なリズムを作る
 - 全体として温かみのある印象
 
@@ -405,25 +424,60 @@
 
 ### 5.1 コントラスト比の確保
 
-**WCAG 2.1 AA基準**（コントラスト比 4.5:1以上）を満たす組み合わせ:
+**WCAG 2.2 AA基準**: 本文の文字は 4.5:1 以上、大きい文字（24px 以上、または 18.66px 以上の太字）は 3:1 以上（1.4.3）。
 
 | 背景色 | テキスト色 | コントラスト比 | 判定 |
 |-------|----------|--------------|------|
-| `#FFFEF9`（bg-main） | `#2D3748`（text-primary） | 12.5:1 | ✅ AAA |
-| `#FFF8E7`（bg-secondary） | `#2D3748`（text-primary） | 11.8:1 | ✅ AAA |
-| `#F5A623`（primary） | `#FFFFFF`（text-unpainted） | 2.5:1 | ⚠️ 大テキストAA |
-| `#FFFFFF` | `#B35C00`（primary-text） | 4.72:1 | ✅ AA |
-| `#FFF8E7`（current） | `#B35C00`（primary-text） | 4.46:1 | ❌ 本文サイズは不可 |
-| `#4ECDC4`（secondary） | `#FFFFFF`（text-unpainted） | 5.2:1 | ✅ AA |
-| `#FFE66D`（tertiary） | `#2D3748`（text-primary） | 10.2:1 | ✅ AAA |
+| `#fffef9`（bg-main） | `#333`（text-primary） | 12.51:1 | ✅ AAA |
+| `#f3f3f3`（bg-secondary） | `#333`（text-primary） | 11.39:1 | ✅ AAA |
+| `#ffe66d`（tertiary） | `#333`（text-primary） | 10.10:1 | ✅ AAA |
+| `#4ecdc4`（secondary） | `#333`（text-primary） | 6.53:1 | ✅ AA |
+| `#f5a623`（primary） | `#333`（text-primary） | 6.23:1 | ✅ AA |
+| `#fff` | `#b35c00`（primary-text） | 4.72:1 | ✅ AA |
+| `#fffef9`（bg-main） | `#b35c00`（primary-text） | 4.68:1 | ✅ AA |
+| `#f9f9f9` | `#b35c00`（primary-text） | 4.48:1 | ⚠️ 大きい文字のみ |
+| `#fff8e7`（current） | `#b35c00`（primary-text） | 4.46:1 | ⚠️ 大きい文字のみ |
+| `#f3f3f3`（bg-secondary） | `#b35c00`（primary-text） | 4.26:1 | ⚠️ 大きい文字のみ |
+| `#f5a623`（primary） | `#fff`（text-unpainted） | 2.03:1 | ❌ |
+| `#4ecdc4`（secondary） | `#fff`（text-unpainted） | 1.93:1 | ❌ |
 
 **注意**:
-- 黄色背景（`#FFE66D`）には、必ず暗いテキスト（`#2D3748`）を使用すること。
-- 白テキスト（`#FFFFFF`）を使用する場合、コントラスト比が低下するため避ける。
+- 黄色背景（`#ffe66d`）には、必ず暗いテキスト（`#333`）を使用すること。
+- 白い文字をブランド色の背景に置く組み合わせは、大きい文字の基準にも届かない。現在のコードには、ボタンなどに白い文字とブランド色の組み合わせが残っている。
 
 ---
 
-### 5.2 色覚多様性への配慮
+### 5.2 ブランド色と文字
+
+ブランド色は白地とのコントラストが 1.15〜2.80:1 しかなく、大きい文字の基準（3:1）にも届かない。白や明るい背景の上の文字色には使わない。
+
+| 変数 | 白とのコントラスト |
+|---|---|
+| `--color-primary`（`#f5a623`） | 2.03:1 |
+| `--color-primary-light`（`#f7b84d`） | 1.76:1 |
+| `--color-primary-dark`（`#d48b1a`） | 2.80:1 |
+| `--color-secondary`（`#4ecdc4`） | 1.93:1 |
+| `--color-secondary-light`（`#7edad5`） | 1.63:1 |
+| `--color-secondary-dark`（`#3bb5ac`） | 2.50:1 |
+| `--color-tertiary`（`#ffe66d`） | 1.25:1 |
+| `--color-tertiary-light`（`#fff09a`） | 1.15:1 |
+| `--color-tertiary-dark`（`#edd75f`） | 1.45:1 |
+| `--color-accent-purple`（`#a78bfa`） | 2.72:1 |
+| `--color-accent-green`（`#6ee7b7`） | 1.52:1 |
+| `--color-accent-orange`（`#fdba74`） | 1.69:1 |
+| コーラル `#ff6b6b`（変数なし） | 2.78:1 |
+
+**代わりに使うもの**:
+- **オレンジの文字**: `--color-primary-text`（`#b35c00`）。リンクのホバー、見出しの強調語、番号、項目名などに使う。白と `--color-bg-main` の上では本文にも使えるが、`#f9f9f9`・`--color-current`・`--color-bg-secondary` の上では 4.5:1 を切るので、大きい文字にだけ使う
+- **ほかのブランド色**: 背景・線・アイコンなどの飾りに回し、文字は `--color-text-primary` にする。例: 「Coming Soon」のバッジはブランド色を 20% 敷いた地に濃い文字、ボランティアのステップ番号は `--color-tertiary` の丸に濃い文字
+- **見出しの上の英字ラベル**: `--color-text-tertiary`
+- **リンクのホバー**: 文字色を変えるなら `--color-primary-text`。ヘッダーのナビは文字色を変えず、コーラルの下線だけで示す
+
+**対象外**: 読めなくても情報が欠けない装飾の文字（カードの背景に薄く敷いた「01」などの番号）には、コントラストの基準がかからない。ブランド色のまま使ってよいが、`aria-hidden="true"` を付けて読み上げからも外す。
+
+---
+
+### 5.3 色覚多様性への配慮
 
 **カラーユニバーサルデザイン**:
 
@@ -433,7 +487,7 @@
 
 ---
 
-### 5.3 推奨される組み合わせ
+### 5.4 推奨される組み合わせ
 
 **安全な組み合わせ**:
 
@@ -442,11 +496,15 @@
 background: var(--color-bg-main);
 color: var(--color-text-primary);
 
-/* 推奨: ダークな背景に白テキスト */
+/* 推奨: オレンジの背景に暗いテキスト（6.23:1） */
 background: var(--color-primary);
-color: var(--color-text-unpainted);
+color: var(--color-text-primary);
 
-/* 推奨: クリーム背景に暗いテキスト */
+/* 推奨: 白地にオレンジの文字（4.72:1） */
+background: #fff;
+color: var(--color-primary-text);
+
+/* 推奨: グレー背景に暗いテキスト */
 background: var(--color-bg-secondary);
 color: var(--color-text-primary);
 
@@ -462,9 +520,13 @@ color: var(--color-text-primary);
 background: var(--color-tertiary);
 color: var(--color-text-unpainted); /* ❌ NG */
 
-/* NG: ライトグレー背景にライトグレーテキスト（コントラスト不足） */
-background: var(--color-border-light);
-color: var(--color-text-tertiary); /* ❌ NG */
+/* NG: ブランド色の背景に白テキスト（2.03:1） */
+background: var(--color-primary);
+color: var(--color-text-unpainted); /* ❌ NG */
+
+/* NG: 白地にブランド色の文字（2.03:1） */
+background: var(--color-bg-main);
+color: var(--color-primary); /* ❌ NG */
 ```
 
 ---
@@ -479,5 +541,5 @@ color: var(--color-text-tertiary); /* ❌ NG */
 
 ---
 
-**最終更新日**: 2026-02-22
+**最終更新日**: 2026-11-28
 **作成者**: Claude Code（フリーザ様）

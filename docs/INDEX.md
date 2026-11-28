@@ -149,7 +149,7 @@ docs/
 - **[color-system.md](./design/color-system.md)** - カラーシステム詳細
   - カラーパレット案A（ビビッドポップ）の全変数定義
   - 既存変数とのマッピング表
-  - カラーアクセシビリティ
+  - カラーアクセシビリティ（文字のコントラスト比、入力欄の枠の 3:1、ブランド色を文字に使わない理由と代わりの色）
   - 使用例（ButtonLink、Hero、Category）
 
 - **[typography.md](./design/typography.md)** - タイポグラフィ詳細
