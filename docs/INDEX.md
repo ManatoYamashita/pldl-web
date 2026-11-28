@@ -153,7 +153,7 @@ docs/
 
 - **[typography.md](./design/typography.md)** - タイポグラフィ詳細
   - フォントファミリー（Zen Kaku Gothic New、見出しの LINE Seed JP、`next/font` での読み込み）
-  - フォントサイズスケール（9段階。標準本文は `--font-size-sm` の 16px）と各サイズの用途
+  - フォントサイズスケール（9段階。16px は `--font-size-sm`）と各サイズの用途
   - フォントウェイト（5段階。読み込んでいないウェイトの表示）
   - 行高（4段階。`normal` が `relaxed` より大きい）
   - レスポンシブ対応例、記事本文の見出しのサイズ

@@ -76,7 +76,9 @@
 
 **合計**: 9段階のフォントサイズ
 
-標準本文は `--font-size-sm`（16px）。`--font-size-md` は 18px なので、本文のつもりで使うと一回り大きくなる。14px より小さい変数は無い。
+ブラウザの既定（16px）にあたるのは `--font-size-sm`。`--font-size-md` は 18px なので、名前から 16px と思い込まない。14px より小さい変数は無い。
+
+大きな見出しは 768px 以下で小さくするものが多い（[2.3](#23-レスポンシブ対応)）。下の表はメディアクエリの外の値。
 
 ---
 
@@ -84,14 +86,14 @@
 
 | サイズ | 変数 | px値 | 用途 | 使っている箇所の例 |
 |-------|------|------|------|-----|
-| XS | `--font-size-xs` | 14px | キャプション、ラベル、日付 | 記事の画像キャプション、カテゴリのチップ、関連記事の日付 |
-| SM | `--font-size-sm` | 16px | 標準本文、ナビ、ボタン | ヘッダー・フッターのナビ、`ButtonLink` |
-| MD | `--font-size-md` | 18px | リード文、説明文 | Vision / Mission の説明、活動カードの説明、記事一覧のタイトル |
-| LG | `--font-size-lg` | 20px | 小見出し、強めの説明文 | 記事本文の `<h4>`、プライバシーポリシーの見出し、活動レポートの説明 |
-| XL | `--font-size-xl` | 24px | カードや小さなセクションの見出し | 記事本文の `<h3>`、関連記事の見出し、ヒーローのサブタイトル |
-| 2XL | `--font-size-2xl` | 28px | セクション見出し | 記事本文の `<h2>`、各ページの `sectionTitle` |
-| 3XL | `--font-size-3xl` | 32px | 大見出し | 記事本文の `<h1>`、768px 以下のヒーロー見出し |
-| 4XL | `--font-size-4xl` | 40px | バナーのページ見出し | ヒーロー（banner）の見出し |
+| XS | `--font-size-xs` | 14px | キャプション、ラベル、日付 | 記事の画像キャプション、前後の記事のラベル、関連記事の日付、フッターのコピーライト |
+| SM | `--font-size-sm` | 16px | 本文、フォームのラベル、英字の小見出し | プライバシーポリシーの本文、事業カードの説明、フッターのナビ、お問い合わせフォームのラベル、カテゴリのチップ |
+| MD | `--font-size-md` | 18px | セクションの本文、説明文、ボタン、ヘッダーのナビ | Vision / Mission の説明、各ページの `sectionBody`、`ButtonLink`、ヘッダーのナビ |
+| LG | `--font-size-lg` | 20px | 小見出し、強めの説明文 | 記事本文の `<h4>`、記事一覧のタイトル、プライバシーポリシーの見出し、活動レポートの説明 |
+| XL | `--font-size-xl` | 24px | カードや小さなセクションの見出し | 記事本文の `<h3>`、関連記事の見出し、支援ページのカードの見出し、ヒーローのサブタイトル |
+| 2XL | `--font-size-2xl` | 28px | 下層ページのセクション見出し | 記事本文の `<h2>`、仲間募集・支援ページの `sectionHeading`、エラーページの見出し |
+| 3XL | `--font-size-3xl` | 32px | 大見出し、トップのセクション見出し | 記事本文の `<h1>`、トップと活動レポートの `sectionTitle`、フッターの CTA の見出し |
+| 4XL | `--font-size-4xl` | 40px | バナーのページ見出し | ヒーロー（banner）の見出し、活動レポート一覧（2 ページ目以降）の見出し |
 | 5XL | `--font-size-5xl` | 48px | ヒーロー見出し、記事タイトル | ヒーロー（withBlob・グラデーション）の見出し、記事のタイトル、Vision / Mission の英字見出し |
 
 ---
@@ -175,7 +177,7 @@
 
 | 行高 | 変数 | 数値 | 用途 | 使っている箇所の例 |
 |-----|------|------|------|-----|
-| Tight | `--line-height-tight` | 1.25 | 見出し | ヒーローの見出し、各ページのセクション見出し |
+| Tight | `--line-height-tight` | 1.25 | 見出し | ヒーローの見出し、フッターの CTA の見出し、仲間募集のセクション見出し |
 | Normal | `--line-height-normal` | 1.8 | 標準本文 | プライバシーポリシーの本文、メンバー紹介の説明 |
 | Relaxed | `--line-height-relaxed` | 1.75 | 説明文、リード文 | ヒーローのサブタイトル、事業カードの説明 |
 | Loose | `--line-height-loose` | 2 | 特別にゆったりさせる箇所 | 法人紹介の代表メッセージ |
@@ -223,24 +225,21 @@ microCMS のリッチテキストで書いた記事本文の見出しは、`app/
 ### 5.3 本文と説明文
 
 ```css
-/* 標準本文 */
+/* 本文（app/privacy-policy/page.module.css） */
 .text {
   font-size: var(--font-size-sm); /* 16px */
   line-height: var(--line-height-normal); /* 1.8 */
-  color: var(--color-text-primary);
 }
 
-/* リード文・説明文 */
-.description {
-  font-size: var(--font-size-md); /* 18px */
+/* 説明文（app/activities/page.module.css） */
+.activitiesDescription {
+  font-size: var(--font-size-lg); /* 20px */
   line-height: var(--line-height-relaxed); /* 1.75 */
-  color: var(--color-text-secondary);
 }
 
-/* キャプション */
-.caption {
+/* キャプション（app/_components/Article/index.module.css） */
+.content > figure figcaption {
   font-size: var(--font-size-xs); /* 14px */
-  color: var(--color-text-tertiary);
 }
 ```
 

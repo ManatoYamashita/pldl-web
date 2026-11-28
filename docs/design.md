@@ -100,17 +100,17 @@
 
 ```css
 --font-size-xs: 0.875rem;     /* 14px - キャプション、ラベル、日付 */
---font-size-sm: 1rem;         /* 16px - 標準本文、ナビ、ボタン */
---font-size-md: 1.125rem;     /* 18px - リード文、説明文 */
+--font-size-sm: 1rem;         /* 16px - 本文、フォームのラベル、英字の小見出し */
+--font-size-md: 1.125rem;     /* 18px - セクションの本文、説明文、ボタン、ヘッダーのナビ */
 --font-size-lg: 1.25rem;      /* 20px - 小見出し、強めの説明文 */
 --font-size-xl: 1.5rem;       /* 24px - カードや小さなセクションの見出し */
---font-size-2xl: 1.75rem;     /* 28px - セクション見出し */
---font-size-3xl: 2rem;        /* 32px - 大見出し */
+--font-size-2xl: 1.75rem;     /* 28px - 下層ページのセクション見出し */
+--font-size-3xl: 2rem;        /* 32px - 大見出し、トップのセクション見出し */
 --font-size-4xl: 2.5rem;      /* 40px - バナーのページ見出し */
 --font-size-5xl: 3rem;        /* 48px - ヒーロー見出し、記事タイトル */
 ```
 
-標準本文は `--font-size-sm`（16px）。`--font-size-md` は 18px なので、本文のつもりで使うと一回り大きくなる。
+ブラウザの既定（16px）にあたるのは `--font-size-sm`。`--font-size-md` は 18px なので、名前から 16px と思い込まない。用途の詳細は [`docs/design/typography.md`](./design/typography.md#22-各サイズの用途)。
 
 ### フォントウェイト・行高
 
@@ -246,7 +246,7 @@
 - ボーダー半径（5段階）
 - シャドウシステム（標準シャドウ、カラフルシャドウ）
 - トランジション（4種類）
-- カードスタイルバリエーション（default, accent, elevated）
+- カードスタイルバリエーション（default, accent, elevated, colored）
 - ボタンスタイル、入力フィールドスタイル
 - フォーカスリング
 
