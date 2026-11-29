@@ -21,7 +21,7 @@
 
 ### 1.1 4の倍数ベース
 
-**4pxを基本単位**として、体系的なスペーシングスケールを構築します。現在の固定値（16px, 24px, 40px, 80px, 100px）を変数化し、拡張性を向上させます。
+**4px を基本単位**としたスペーシングスケール。余白は固定値を書かずに、この変数を使う。
 
 ```css
 /* スペーシング（4の倍数ベース） */
@@ -86,10 +86,10 @@
 
 ### 2.1 セクション間隔変数
 
-現在のコードで使用されているパターンを変数化します。
+セクションの上下の余白に使う。
 
 ```css
-/* セクション間隔（現在のコードで使用されているパターン） */
+/* セクション間隔 */
 --section-gap-sm: var(--spacing-10);   /* 40px - 小 */
 --section-gap-md: var(--spacing-16);   /* 64px - 中 */
 --section-gap-lg: var(--spacing-20);   /* 80px - 大 */
@@ -104,39 +104,26 @@
 
 | 変数 | px値 | 用途 | 例 |
 |------|------|------|-----|
-| `--section-gap-sm` | 40px | 小さなセクション間隔 | ニュース一覧内のセクション間 |
-| `--section-gap-md` | 64px | 中程度のセクション間隔 | 通常のセクション間 |
-| `--section-gap-lg` | 80px | 大きなセクション間隔 | 主要セクション間 |
-| `--section-gap-xl` | 96px | 特大のセクション間隔 | ページ上下の余白 |
+| `--section-gap-sm` | 40px | 小さなセクション間隔 | （今は使っている箇所が無い） |
+| `--section-gap-md` | 64px | 中程度のセクション間隔 | 768px 以下のメンバー紹介・法人紹介のセクション |
+| `--section-gap-lg` | 80px | 大きなセクション間隔 | 仲間募集・支援ページのセクション、メンバー紹介、フッターの上 |
+| `--section-gap-xl` | 96px | 特大のセクション間隔 | 法人紹介のセクション |
 
 ---
 
 ### 2.3 レスポンシブ対応
 
-**デスクトップ**:
+768px 以下で1段小さくする。
+
 ```css
+/* app/_components/MemberCarousel/index.module.css */
 .section {
-  padding-top: var(--section-gap-lg); /* 80px */
-  padding-bottom: var(--section-gap-lg); /* 80px */
+  padding: var(--section-gap-lg) 0; /* 80px */
 }
-```
 
-**タブレット**:
-```css
-@media (max-width: 920px) {
+@media (max-width: 768px) {
   .section {
-    padding-top: var(--section-gap-md); /* 64px */
-    padding-bottom: var(--section-gap-md); /* 64px */
-  }
-}
-```
-
-**モバイル**:
-```css
-@media (max-width: 640px) {
-  .section {
-    padding-top: var(--section-gap-sm); /* 40px */
-    padding-bottom: var(--section-gap-sm); /* 40px */
+    padding: var(--section-gap-md) 0; /* 64px */
   }
 }
 ```
@@ -147,13 +134,13 @@
 
 ### 3.1 コンテナ幅変数
 
-現在の固定値（840px, 920px）を調整し、レスポンシブデザインの標準に合わせます。
+コンテンツの最大幅（`max-width`）に使う。
 
 ```css
 /* コンテナ幅 */
 --container-sm: 640px;    /* 小デバイス */
---container-md: 768px;    /* タブレット（現在の840pxから調整） */
---container-lg: 1024px;   /* デスクトップ（現在の920pxから調整） */
+--container-md: 768px;    /* タブレット */
+--container-lg: 1024px;   /* デスクトップ */
 --container-xl: 1280px;   /* ワイドデスクトップ */
 ```
 
@@ -165,10 +152,10 @@
 
 | 変数 | px値 | 用途 | 例 |
 |------|------|------|-----|
-| `--container-sm` | 640px | モバイルレイアウト | モバイル専用セクション |
-| `--container-md` | 768px | タブレットレイアウト | 通常のコンテンツ幅 |
-| `--container-lg` | 1024px | デスクトップレイアウト | ワイドコンテンツ |
-| `--container-xl` | 1280px | ワイドデスクトップ | 特別なワイドコンテンツ |
+| `--container-sm` | 640px | 狭いコンテンツ | （今は使っている箇所が無い） |
+| `--container-md` | 768px | 読み物の本文幅 | プライバシーポリシー |
+| `--container-lg` | 1024px | 標準のコンテンツ幅 | トップページ、活動レポート一覧、フッター |
+| `--container-xl` | 1280px | 広いコンテンツ | トップページの活動レポートの帯 |
 
 ---
 
@@ -221,16 +208,15 @@
 ### 4.1 ブレークポイントの定義
 
 ```css
-/* ブレークポイント（参考値） */
+/* よく使うブレークポイント（max-width） */
 /*
-  - mobile: ~640px
-  - tablet: 641px~920px（現在の920px基準を維持）
-  - desktop: 921px~1000px
-  - wide: 1001px~
+  - 640px: スマホ
+  - 768px: タブレット（縦持ち）
+  - 920px: 段組みをやめて1列にする幅
 */
 ```
 
-**注意**: CSS変数として定義はできないため、メディアクエリで直接指定します。
+このほか、コンポーネントごとの値（480px、900px、1080px など）もある。CSS 変数はメディアクエリの条件に使えないため、値はメディアクエリに直接書く。
 
 ---
 
@@ -239,57 +225,37 @@
 | ブレークポイント | 範囲 | 用途 | デバイス例 |
 |----------------|------|------|-----------|
 | Mobile | ~640px | モバイルレイアウト | iPhone, Android（縦持ち） |
-| Tablet | 641px~920px | タブレットレイアウト | iPad（縦持ち）, Android Tablet |
-| Desktop | 921px~1000px | デスクトップレイアウト | ノートPC, デスクトップ |
-| Wide | 1001px~ | ワイドデスクトップレイアウト | ワイドモニター |
+| Tablet | 641px~920px（768px でさらに切り替えるものもある） | タブレットレイアウト | iPad（縦持ち）, Android Tablet |
+| Desktop | 921px~ | デスクトップレイアウト | ノートPC, デスクトップ |
 
 ---
 
 ### 4.3 メディアクエリの使用例
 
-**モバイルファースト**（推奨）:
-```css
-/* ベース（モバイル） */
-.element {
-  font-size: var(--font-size-md); /* 16px */
-}
+このサイトは、デスクトップの値をベースに書き、`max-width` のメディアクエリで小さい画面向けに上書きする（デスクトップファースト）。
 
-/* タブレット以上 */
-@media (min-width: 641px) {
-  .element {
-    font-size: var(--font-size-lg); /* 18px */
-  }
-}
-
-/* デスクトップ以上 */
-@media (min-width: 921px) {
-  .element {
-    font-size: var(--font-size-xl); /* 20px */
-  }
-}
-```
-
-**デスクトップファースト**:
 ```css
 /* ベース（デスクトップ） */
 .element {
-  font-size: var(--font-size-xl); /* 20px */
+  font-size: var(--font-size-xl); /* 24px */
 }
 
 /* タブレット以下 */
 @media (max-width: 920px) {
   .element {
-    font-size: var(--font-size-lg); /* 18px */
+    font-size: var(--font-size-lg); /* 20px */
   }
 }
 
 /* モバイル以下 */
 @media (max-width: 640px) {
   .element {
-    font-size: var(--font-size-md); /* 16px */
+    font-size: var(--font-size-md); /* 18px */
   }
 }
 ```
+
+640px より広い画面だけに当てたいときは `min-width: 641px` を使う（`max-width: 640px` と重ならないようにするため）。
 
 ---
 
@@ -425,14 +391,14 @@
 }
 
 .cardTitle {
-  font-size: var(--font-size-xl); /* 20px */
+  font-size: var(--font-size-xl); /* 24px */
   font-weight: var(--font-weight-bold);
   margin-bottom: var(--spacing-3); /* 12px */
 }
 
 .cardContent {
-  font-size: var(--font-size-md); /* 16px */
-  line-height: var(--line-height-normal); /* 1.5 */
+  font-size: var(--font-size-md); /* 18px */
+  line-height: var(--line-height-normal); /* 1.8 */
   margin-bottom: var(--spacing-4); /* 16px */
 }
 
@@ -487,7 +453,7 @@
 
 .formLabel {
   display: block;
-  font-size: var(--font-size-sm); /* 14px */
+  font-size: var(--font-size-sm); /* 16px */
   font-weight: var(--font-weight-medium);
   margin-bottom: var(--spacing-2); /* 8px */
   color: var(--color-text-primary);
@@ -498,7 +464,7 @@
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
-  font-size: var(--font-size-md); /* 16px */
+  font-size: var(--font-size-md); /* 18px */
 }
 
 .formButton {
@@ -556,7 +522,7 @@
 }
 
 .heroDescription {
-  font-size: var(--font-size-lg); /* 18px */
+  font-size: var(--font-size-lg); /* 20px */
   line-height: var(--line-height-relaxed);
   color: var(--color-text-unpainted);
   margin-bottom: var(--spacing-8); /* 32px */
@@ -574,9 +540,8 @@
 - **カラーシステム**: [`docs/design/color-system.md`](./color-system.md)
 - **タイポグラフィ**: [`docs/design/typography.md`](./typography.md)
 - **コンポーネントスタイル**: [`docs/design/components.md`](./components.md)
-- **実装ガイドライン**: [`docs/design/implementation-guide.md`](./implementation-guide.md)
 
 ---
 
-**最終更新日**: 2026-02-22
+**最終更新日**: 2026-11-29
 **作成者**: Claude Code（フリーザ様）
