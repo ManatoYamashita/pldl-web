@@ -496,7 +496,7 @@
 .formInput {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-input);
   border-radius: var(--border-radius);
   font-size: var(--font-size-md); /* 16px */
 }

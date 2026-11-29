@@ -35,7 +35,7 @@ docs/
     ├── spacing-layout.md     # スペーシング＆レイアウト詳細
     ├── components.md         # コンポーネントスタイル詳細
     ├── hero.md               # ヒーローとヘッダー（ロゴ・ナビ）
-    ├── implementation-guide.md  # 実装ガイドライン
+    ├── implementation-guide.md  # 導入時の段階的実装の計画（参考用）
     └── assets-images.md      # 画像＆イラストガイドライン
 ```
 
@@ -91,7 +91,7 @@ docs/
 
 - **[instagram-import.md](./dev/instagram-import.md)** - Instagram の投稿から活動レポートの下書きを作る
   - 運営者と決めたこと（カテゴリ、画像、取り込む範囲、動画を取り込まない、API キー）
-  - Cron → 取り込みの流れ、キャプションからタイトル・本文を作る規則、二重取り込みを防ぐ記録（pending / imported / failed）
+  - Schedules → 取り込みの流れ、キャプションからタイトル・本文を作る規則、二重取り込みを防ぐ記録（pending / imported / failed）
   - サイト ↔ Instagram を行き来させない約束（`INSTAGRAM_CAPTION_FOOTER`、`snsPost: false`）
   - 初期設定（API キーの権限、`CRON_SECRET`）、動作確認と本番での結果、`paging.next` にトークンが入る注意
 
@@ -134,11 +134,10 @@ docs/
 #### メインドキュメント
 
 - **[design.md](./design.md)** - PLDLデザインシステムの概要と目次（★必読）
-  - プロジェクト概要とデザインコンセプト
-  - クイックリファレンス（よく使う変数）
+  - デザインコンセプトとカラーパレット
+  - クイックリファレンス（色・フォント・文字サイズ・行高・角丸・余白・シャドウ・トランジション。値は `app/globals.css` の `:root` と同じ）
   - 各詳細ドキュメントへのリンク
-  - 実装の進め方（8フェーズの概要）
-  - Before/After比較表
+  - 実装のルール（CSS 変数を使う、レスポンシブ、アクセシビリティ）
 
 #### 詳細ドキュメント（design/）
 
@@ -147,17 +146,17 @@ docs/
   - 必要に応じて参照
 
 - **[color-system.md](./design/color-system.md)** - カラーシステム詳細
-  - カラーパレット案A（ビビッドポップ）の全変数定義
-  - 既存変数とのマッピング表
-  - カラーアクセシビリティ（文字のコントラスト比、入力欄の枠の 3:1、ブランド色を文字に使わない理由と代わりの色）
-  - 使用例（ButtonLink、Hero、Category）
+  - カラーパレット案A（ビビッドポップ）の全変数定義（`app/globals.css` の `:root` と同じ値）と用途
+  - 互換用の旧変数名と参照先
+  - 使用例（現在地の文字、セクション背景、色分け、エラー文）
+  - カラーアクセシビリティ（文字と UI 部品のコントラスト比、ブランド色で文字を見せたいときの代わりの色、基準を満たす組み合わせ・満たさない組み合わせ）
 
 - **[typography.md](./design/typography.md)** - タイポグラフィ詳細
-  - フォントファミリー（Zen Kaku Gothic New）
-  - フォントサイズスケール（9段階、Major Thirdスケール）
-  - フォントウェイト（5段階）
-  - 行高（4段階）
-  - レスポンシブ対応例
+  - フォントファミリー（Zen Kaku Gothic New、見出しの LINE Seed JP、`next/font` での読み込み）
+  - フォントサイズスケール（9段階。16px は `--font-size-sm`）と各サイズの用途
+  - フォントウェイト（5段階。読み込んでいないウェイトの表示）
+  - 行高（4段階。`normal` が `relaxed` より大きい）
+  - レスポンシブ対応例、記事本文の見出しのサイズ
 
 - **[spacing-layout.md](./design/spacing-layout.md)** - スペーシング＆レイアウト詳細
   - スペーシングスケール（13段階、4の倍数ベース）
@@ -169,10 +168,11 @@ docs/
 - **[components.md](./design/components.md)** - コンポーネントスタイル詳細
   - ボーダー半径（5段階）
   - シャドウシステム（標準シャドウ、カラフルシャドウ）
-  - トランジション（3段階）
+  - トランジション（3段階＋ページ遷移）
   - カードスタイルバリエーション（default, accent, elevated, colored）
   - ボタンスタイル（primary, secondary, outline, text）
   - 入力フィールドスタイル
+  - フォーカスリング（色とコントラストの基準）
 
 - **[hero.md](./design/hero.md)** - ヒーローとヘッダー（ロゴ・ナビの現在地表示）
   - ヒーローの種類（showcase / withBlob / banner / グラデーション）と使っているページ
@@ -182,7 +182,7 @@ docs/
   - ヘッダーのナビ（項目の一元管理、`aria-current` による現在地の表示）
   - 表示の確認方法（agent-browser + reduced-motion）
 
-- **[implementation-guide.md](./design/implementation-guide.md)** - 実装ガイドライン
+- **[implementation-guide.md](./design/implementation-guide.md)** - 導入時の段階的実装の計画（参考用。値は導入前の計画のもので、現在の実装とは異なる）
   - 段階的実装の概要（8フェーズ）
   - フェーズ1-4の詳細手順とチェックリスト
   - フェーズ5-8の概要
