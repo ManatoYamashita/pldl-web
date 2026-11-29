@@ -71,5 +71,4 @@ PLDLはこどもたちのサードプレイスとなり、子供たちの学ぶ�
 - [タイポグラフィ](docs/design/typography.md): Zen Kaku Gothic Newフォント設定
 - [スペーシング・レイアウト](docs/design/spacing-layout.md): スペーシングとレイアウトガイド
 - [コンポーネント](docs/design/components.md): UIコンポーネント設計仕様
-- [実装ガイド](docs/design/implementation-guide.md): デザインシステム実装ガイドライン
 - [アセット・画像](docs/design/assets-images.md): 画像・アセット管理ガイド

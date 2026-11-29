@@ -326,7 +326,6 @@
 - **プロジェクトルール**: [`CLAUDE.md`](../CLAUDE.md)
 - **ドキュメント一覧**: [`docs/INDEX.md`](./INDEX.md)
 - **元の詳細プラン**: [`docs/design/design-system.md`](./design/design-system.md)（参考用）
-- **導入時の段階的実装の計画**: [`docs/design/implementation-guide.md`](./design/implementation-guide.md)（参考用。値は導入前の計画のもので、現在の実装とは異なる）
 
 ---
 

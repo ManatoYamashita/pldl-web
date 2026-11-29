@@ -35,7 +35,6 @@ docs/
     ├── spacing-layout.md     # スペーシング＆レイアウト詳細
     ├── components.md         # コンポーネントスタイル詳細
     ├── hero.md               # ヒーローとヘッダー（ロゴ・ナビ）
-    ├── implementation-guide.md  # 導入時の段階的実装の計画（参考用）
     └── assets-images.md      # 画像＆イラストガイドライン
 ```
 
@@ -160,9 +159,9 @@ docs/
 
 - **[spacing-layout.md](./design/spacing-layout.md)** - スペーシング＆レイアウト詳細
   - スペーシングスケール（13段階、4の倍数ベース）
-  - セクション間隔変数（4段階）
-  - コンテナ幅（4段階）
-  - レスポンシブブレークポイント
+  - セクション間隔変数（4段階）と使っている箇所
+  - コンテナ幅（4段階）と使っている箇所
+  - レスポンシブブレークポイント（640 / 768 / 920px。デスクトップの値を `max-width` で上書きする書き方）
   - グリッドシステム（2カラム、3カラム、4カラム、非対称）
 
 - **[components.md](./design/components.md)** - コンポーネントスタイル詳細
@@ -182,17 +181,9 @@ docs/
   - ヘッダーのナビ（項目の一元管理、`aria-current` による現在地の表示）
   - 表示の確認方法（agent-browser + reduced-motion）
 
-- **[implementation-guide.md](./design/implementation-guide.md)** - 導入時の段階的実装の計画（参考用。値は導入前の計画のもので、現在の実装とは異なる）
-  - 段階的実装の概要（8フェーズ）
-  - フェーズ1-4の詳細手順とチェックリスト
-  - フェーズ5-8の概要
-  - Before/Afterコード例（globals.css、ButtonLink、Hero、Category）
-  - 段階的デプロイ戦略（4回に分けてデプロイ）
-  - デプロイ前チェックリスト
-
 - **[assets-images.md](./design/assets-images.md)** - 画像＆イラストガイドライン
   - 写真スタイルガイドライン（撮影、画像処理、ホバー効果、ヒーロー用の写真の選び方）
-  - イラストスタイルガイドライン（基本スタイル、カラーパレット適用）
+  - イラストスタイルガイドライン（基本スタイル、カラーパレット適用、アイコンのコントラスト）
   - 推奨リソース（unDraw、Storyset、Phosphor Icons、Heroicons）
   - 画像最適化ガイドライン（Next.js Image、microCMS の入稿形式と URL の変換関数、記事本文の画像の縮小と srcset、圧縮ツール）
   - 実装例（ヒーロー、カード、背景、アイコン）
