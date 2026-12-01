@@ -98,6 +98,7 @@ docs/
   - `buildPageMetadata` と OGP の共通の値（`SHARED_OPEN_GRAPH`）、`og:url` を canonical にそろえること
   - ページごとの OGP / X の画像（トップは Meta の `ogImage`、記事はサムネイル、ほかは `/ogp.webp`）
   - 守ること（`openGraph` は浅くマージされる、レイアウトの `twitter` は `card` だけ、ファイルベースの OG 画像は置かない）
+  - AI 向けの案内（`public/llms.txt`）に書くこと・書かないこと（サイトに載っている内容だけ、`docs/` にはリンクしない）
 
 - **[sns-autopost.md](./dev/sns-autopost.md)** - SNS 自動投稿（Instagram）
   - microCMS の Webhook → Instagram に投稿する仕組みと、投稿する条件（X を対象にしていない理由も）
