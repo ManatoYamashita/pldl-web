@@ -169,8 +169,8 @@ docs/
   - シャドウシステム（標準シャドウ、カラフルシャドウ）
   - トランジション（3段階＋ページ遷移）
   - カードスタイルバリエーション（default, accent, elevated, colored）
-  - ボタンスタイル（primary, secondary, outline, text）
-  - 入力フィールドスタイル
+  - ボタンスタイル（primary, secondary, outline, text。ブランド色の地や線に濃い文字）
+  - 入力フィールドスタイル（枠は `--color-border-input`）
   - フォーカスリング（色とコントラストの基準）
 
 - **[hero.md](./design/hero.md)** - ヒーローとヘッダー（ロゴ・ナビの現在地表示）
@@ -196,4 +196,4 @@ docs/
 
 ---
 
-最終更新日: 2026-11-28
+最終更新日: 2026-12-01

@@ -518,13 +518,13 @@
   font-weight: var(--font-weight-extrabold);
   line-height: var(--line-height-tight);
   margin-bottom: var(--spacing-6); /* 24px */
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
 }
 
 .heroDescription {
   font-size: var(--font-size-lg); /* 20px */
   line-height: var(--line-height-relaxed);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   margin-bottom: var(--spacing-8); /* 32px */
   max-width: var(--container-md); /* 768px */
   margin-left: auto;

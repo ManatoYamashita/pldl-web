@@ -120,7 +120,7 @@
 --color-text-primary: #333;         /* ダークグレー - メインテキスト */
 --color-text-secondary: #666;       /* ミディアムグレー - サブテキスト */
 --color-text-tertiary: #6e6e6e;     /* グレー - キャプション */
---color-text-unpainted: #fff;       /* 白テキスト - ダークな背景上 */
+--color-text-unpainted: #fff;       /* 白テキスト - 濃い背景・写真の上 */
 --color-text-error: #d32f2f;        /* エラーテキスト */
 ```
 
@@ -140,7 +140,7 @@
 - `--color-text-primary`: 本文、見出し、フォーカスリング（[`components.md`](./components.md#7-フォーカスリング) を参照）
 - `--color-text-secondary`: サブテキスト、説明文
 - `--color-text-tertiary`: キャプション、補足情報
-- `--color-text-unpainted`: 色の付いた背景の上の白い文字。ブランド色の上では基準を満たさない（[5.1](#51-コントラスト比) を参照）
+- `--color-text-unpainted`: 濃い背景（`--color-text-primary` の地など）や写真の上の白い文字。ブランド色の上では基準を満たさないので使わない（[5.1](#51-コントラスト比) を参照）
 - `--color-text-error`: エラーメッセージ、バリデーション
 
 ---
@@ -182,9 +182,9 @@
 ```
 
 **用途**:
-- `--color-button-primary`: お問い合わせの送信ボタン、ページネーションの現在のページ。どちらも白い文字を載せていて、2.03:1 で基準を満たさない
+- `--color-button-primary`: お問い合わせの送信ボタン、ページネーションの現在のページ。文字は `--color-text-primary`（6.23:1）
 
-**`ButtonLink` の色**: `ButtonLink` は各バリエーションの色を、変数を使わず CSS に直接書いている（primary は `#ff9a56` → `#ffd9a0` のグラデーション、secondary は `#4ecdc4`、outline と text は `#ff6b6b`）。変数を使っているのは、dark の背景とフォーカスリング（どちらも `--color-text-primary`）だけ。パレットの変数を変えても、`ButtonLink` のボタンの色は変わらない。
+**`ButtonLink` の色**: `ButtonLink` は各バリエーションの地と線の色を、変数を使わず CSS に直接書いている（primary は `#ff9a56` → `#ffd9a0` のグラデーション、secondary は `#4ecdc4`、outline の枠と text の下線は `#ff6b6b`）。パレットの変数を変えても、`ButtonLink` のボタンの色は変わらない。文字は dark 以外どれも `--color-text-primary`（primary 6.02〜9.44:1、secondary 5.05〜6.53:1、outline のホバー時 4.55:1）。dark は `--color-text-primary` の地に白い文字。
 
 ---
 
@@ -376,7 +376,7 @@
 
 ブランド色（primary / secondary / tertiary / accent の各色と、その light / dark）は、どれも白との比が 1.15〜2.80:1 で、大きい文字の 3:1 にも届かない。白い文字をブランド色の上に載せる組み合わせも、ブランド色の文字を白地に置く組み合わせも、文字の大きさにかかわらず基準を満たさない。ブランド色の上の文字は `--color-text-primary` にすると、どの色でも 4.5:1 以上になる。
 
-現在のコードには、ブランド色の上の白い文字（フッターの CTA、カテゴリーフィルターの選択中のチップ、ページネーションの現在のページ、お問い合わせの送信ボタン、エラーページの「再試行する」のホバー時など）が残っている。新しく作るときはこの組み合わせを使わない。
+ブランド色の地の上の文字とアイコンは、すべて `--color-text-primary` にしている（ボタン、バッジ、フッターの CTA、カテゴリーフィルターの選択中のチップ、ページネーションの現在のページ、メンバー紹介の矢印のボタンなど）。ホバー時に地を `--color-primary-dark` にする部品も、`#333` なら 4.52:1 で満たす。新しく作るときも、ブランド色の地に白い文字を載せない。
 
 **ブランド色で文字を見せたいとき**:
 
@@ -468,5 +468,5 @@ border: 1px solid var(--color-border);
 
 ---
 
-**最終更新日**: 2026-11-29
+**最終更新日**: 2026-12-01
 **作成者**: Claude Code（フリーザ様）
