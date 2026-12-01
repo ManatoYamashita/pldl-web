@@ -90,3 +90,4 @@ pnpm add -D eslint-config-next@^<version>
 | 2026-11-20 | `pnpm audit --audit-level=high` を GitHub Actions で実行するワークフロー（`.github/workflows/audit.yml`）を追加。push / PR / 毎週の定期実行 | #30 |
 | 2026-11-21 | Node.js の LTS が 26 系になったため、`engines.node` を `"24.x"` → `"26.x"`、`.node-version` を 24.22.3 → 26.13.1 に上げた。Vercel は Node.js 26 を正式にサポートしている | #50 |
 | 2026-11-21 | #50 の残作業として、`@types/node` を ^24.1.0 → ^26.6.6 に上げ、Vercel の Project Settings の Node.js Version を 24.x → 26.x に変えた。Preview のビルドログから `will not apply` の警告が消えたことを確認。あわせて未使用の `ParallaxSection` を削除した（PR #53） | #50 |
+| 2026-12-01 | `pnpm audit` で cross-spawn 7.0.6 の critical（GHSA-ghv9-86vm-4v8m。Windows でバッチファイルを起動するときのコマンドインジェクション）を検出し、CI の `audit` が落ちた。eslint だけが使う開発時のみの依存で、修正版の 7.1.x は eslint の指定範囲（`^7.0.6`）に入るため、`pnpm update cross-spawn` で 7.1.2 に上げた（PR #110）。`pnpm.overrides` は不要。`pnpm audit` は 0 件 | #30 |

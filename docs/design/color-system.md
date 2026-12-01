@@ -439,7 +439,6 @@ border: 1px solid var(--color-border);
 - **スペーシング＆レイアウト**: [`docs/design/spacing-layout.md`](./spacing-layout.md)
 - **コンポーネントスタイル**: [`docs/design/components.md`](./components.md)
 - **ヒーローとヘッダー**: [`docs/design/hero.md`](./hero.md)
-- **実装ガイドライン**: [`docs/design/implementation-guide.md`](./implementation-guide.md)
 
 ---
 
