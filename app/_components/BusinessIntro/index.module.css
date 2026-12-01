@@ -164,7 +164,7 @@
   height: 40px;
   border-radius: var(--border-radius-full);
   background: var(--color-primary);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);

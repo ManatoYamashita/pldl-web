@@ -28,8 +28,8 @@
 
 .required {
   font-size: 0.7rem;
-  color: #fff;
-  background-color: var(--color-primary, #ff6b6b);
+  color: var(--color-text-primary);
+  background-color: var(--color-primary);
   padding: 1px 6px;
   border-radius: 4px;
   font-weight: 600;
@@ -137,7 +137,7 @@
   padding: 16px 40px;
   font-size: var(--font-size-md);
   border-radius: 4px;
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   cursor: pointer;
   transition: opacity 200ms ease;
 }

@@ -77,7 +77,7 @@
 
 .category {
   background: var(--color-primary);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   padding: 2px 8px;
   border-radius: var(--border-radius-full);
   font-size: 0.75rem;

@@ -52,7 +52,7 @@
 
 .retryButton:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 640px) {
