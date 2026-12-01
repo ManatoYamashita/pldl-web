@@ -353,7 +353,7 @@
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-8);
   box-shadow: var(--shadow-primary-md);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   transition: var(--transition-base);
 }
 
@@ -365,7 +365,7 @@
 
 **特徴**:
 - グラデーション背景
-- 白テキスト
+- 濃いテキスト（ブランド色の地に白い文字は基準を満たさない）
 - ホバー時に軽く拡大
 
 **用途**:
@@ -385,7 +385,7 @@
 .buttonPrimary {
   display: inline-block;
   background: var(--color-button-primary);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   padding: var(--spacing-3) var(--spacing-6); /* 12px 24px */
@@ -410,7 +410,7 @@
 ```
 
 **特徴**:
-- コーラルレッド背景
+- オレンジの背景に濃い文字（6.23:1。ホバー時の `--color-primary-dark` でも 4.52:1）
 - カラフルシャドウ
 - ホバー時に上方に移動
 - クリック時に元の位置に戻る
@@ -435,7 +435,7 @@
 ```
 
 **特徴**:
-- ターコイズブルー背景
+- ターコイズブルー背景に濃い文字（6.53:1）
 - プライマリボタンと同様の挙動
 
 ---
@@ -448,7 +448,7 @@
 .buttonOutline {
   display: inline-block;
   background: transparent;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   padding: var(--spacing-3) var(--spacing-6);
@@ -461,14 +461,12 @@
 
 .buttonOutline:hover {
   background: var(--color-primary);
-  color: var(--color-text-unpainted);
 }
 ```
 
 **特徴**:
 - 透明背景、カラフルなボーダー
-- ホバー時に背景色が塗られる
-- テキスト色が反転
+- ホバー時に背景色が塗られる。文字は濃いまま
 
 ---
 
@@ -480,7 +478,7 @@
 .buttonText {
   display: inline-block;
   background: transparent;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
   padding: var(--spacing-2) var(--spacing-4);
@@ -488,17 +486,17 @@
   transition: var(--transition-fast);
   cursor: pointer;
   text-decoration: underline;
+  text-decoration-color: var(--color-primary);
 }
 
 .buttonText:hover {
-  color: var(--color-primary-dark);
   text-decoration: none;
 }
 ```
 
 **特徴**:
 - 背景なし、ボーダーなし
-- 下線付き
+- 濃い文字にブランド色の下線（ブランド色の文字は白地で 3:1 に届かない）
 - ホバー時に下線が消える
 
 ---
@@ -515,7 +513,7 @@
 .input {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-input);
   border-radius: var(--border-radius);
   font-size: var(--font-size-md);
   font-family: var(--font-sans);
@@ -535,7 +533,7 @@
 ```
 
 **特徴**:
-- 標準的なボーダー
+- 枠は `--color-border-input`（`#888`）。入力欄は範囲を示すのが枠だけなので、背景と 3:1 以上にする（WCAG 1.4.11）。`--color-border`（`#ddd`、白で 1.36:1）は使わない
 - フォーカス時は濃いフォーカスリング（[7. フォーカスリング](#7-フォーカスリング)）
 - プレースホルダーはライトグレー
 
@@ -615,5 +613,5 @@
 
 ---
 
-**最終更新日**: 2026-02-22
+**最終更新日**: 2026-12-01
 **作成者**: Claude Code（フリーザ様）

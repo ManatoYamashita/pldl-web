@@ -72,7 +72,9 @@ export default function Page() {
 
             <div className={styles.methodCards}>
               <div className={styles.methodCard}>
-                <span className={styles.methodNumber}>01</span>
+                <span className={styles.methodNumber} aria-hidden="true">
+                  01
+                </span>
                 <h3 className={styles.methodTitle}>知見を提供する</h3>
                 <p className={styles.methodBody}>
                   こどもたちのプロジェクトに対して、
@@ -81,7 +83,9 @@ export default function Page() {
                 </p>
               </div>
               <div className={styles.methodCard}>
-                <span className={styles.methodNumber}>02</span>
+                <span className={styles.methodNumber} aria-hidden="true">
+                  02
+                </span>
                 <h3 className={styles.methodTitle}>スキルを提案する</h3>
                 <p className={styles.methodBody}>
                   あなたが持っているスキルを活かした

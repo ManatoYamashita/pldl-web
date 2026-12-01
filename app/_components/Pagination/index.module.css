@@ -17,6 +17,6 @@
   border-radius: var(--border-radius);
 }
 .current {
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   background-color: var(--color-button-primary);
 }
