@@ -118,7 +118,11 @@
       box-shadow var(--transition-base);
   }
 
-  .ctaItem a:hover {
+  /*
+   * .items li a:hover より詳細度を上げて、地を確実に白にする。
+   * 一般の項目のホバーの地（rgba(0, 0, 0, 0.04)）だと、濃いオレンジの文字が 4.32:1 になり 4.5:1 を下回る。
+   */
+  .items .ctaItem a:hover {
     background: #ffffff;
     color: var(--color-primary-text);
     border: 2px solid var(--color-primary);
