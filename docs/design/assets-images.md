@@ -127,7 +127,7 @@
 
 **基本スタイル**:
 - フラットデザイン、シンプルで親しみやすい
-- メインカラーパレット（#FF6B6B, #4ECDC4, #FFE66D）に準拠
+- メインカラーパレット（`#f5a623`, `#4ecdc4`, `#ffe66d`）に準拠
 - 太めの線（2-3px）で子供が認識しやすく
 - 抽象的なキャラクターや幾何学的パターンを活用
 
@@ -147,13 +147,13 @@
 
 ### 2.2 カラーパレットの適用
 
-**プライマリカラー**（コーラルレッド: #FF6B6B）:
+**プライマリカラー**（ウォームアンバーオレンジ: `#f5a623`）:
 - 重要な要素、アクセント
 
-**セカンダリカラー**（ターコイズブルー: #4ECDC4）:
+**セカンダリカラー**（ターコイズブルー: `#4ecdc4`）:
 - 補助的な要素、背景
 
-**ターシャリカラー**（サニーイエロー: #FFE66D）:
+**ターシャリカラー**（サニーイエロー: `#ffe66d`）:
 - 明るさ、楽しさの表現
 
 **アクセントカラー**（パープル、ミントグリーン、ピーチオレンジ）:
@@ -191,7 +191,7 @@
 **特徴**:
 - カスタマイズ可能なフラットイラスト
 - 無料で商用利用可能
-- カラーパレットを変更可能（#FF6B6Bに変更して使用）
+- カラーパレットを変更可能（プライマリの `#f5a623` に変更して使用）
 
 **推奨カテゴリ**:
 - Education
@@ -232,10 +232,12 @@
 ```tsx
 import { Play, Users, BookOpen } from '@phosphor-icons/react';
 
-<Play size={32} weight="bold" color="#FF6B6B" />
-<Users size={24} weight="regular" color="#4ECDC4" />
-<BookOpen size={20} weight="light" color="#FFE66D" />
+<Play size={32} weight="bold" color="#f5a623" />
+<Users size={24} weight="regular" color="#4ecdc4" />
+<BookOpen size={20} weight="light" color="#ffe66d" />
 ```
+
+意味を伝えるアイコンは、背景とのコントラストを 3:1 以上にする（WCAG 1.4.11）。ブランド色はどれも白とのコントラストが 3:1 に届かないため、白地に置くときは飾りとして使うか、濃い色にする（[`color-system.md`](./color-system.md#5-カラーアクセシビリティ)）。
 
 ---
 
@@ -542,9 +544,8 @@ import { Play, Users, BookOpen } from '@phosphor-icons/react';
 - **デザインシステムトップ**: [`docs/design.md`](../design.md)
 - **カラーシステム**: [`docs/design/color-system.md`](./color-system.md)
 - **コンポーネントスタイル**: [`docs/design/components.md`](./components.md)
-- **実装ガイドライン**: [`docs/design/implementation-guide.md`](./implementation-guide.md)
 
 ---
 
-**最終更新日**: 2026-11-24
+**最終更新日**: 2026-11-29
 **作成者**: Claude Code（フリーザ様）

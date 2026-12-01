@@ -230,7 +230,7 @@
 
 ### 4.1 card-default（標準カード）
 
-**現在のスタイル**を洗練させたバージョン。
+背景・ボーダー・小さなシャドウだけの、基本のカード。
 
 ```css
 .cardDefault {
@@ -612,7 +612,6 @@
 - **カラーシステム**: [`docs/design/color-system.md`](./color-system.md)
 - **タイポグラフィ**: [`docs/design/typography.md`](./typography.md)
 - **スペーシング＆レイアウト**: [`docs/design/spacing-layout.md`](./spacing-layout.md)
-- **実装ガイドライン**: [`docs/design/implementation-guide.md`](./implementation-guide.md)
 
 ---
 
