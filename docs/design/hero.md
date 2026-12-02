@@ -103,7 +103,9 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 | 1080px 以下 | 104px | `calc(104px + var(--spacing-8))` |
 | 900px 以下 | 82px | `calc(82px + var(--spacing-8))` |
 
-**`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、この値も合わせて直すこと。** ヘッダーの下端が 144px を超える場合は、`/about#members` で飛んだときにメンバー紹介の見出しが隠れないよう、`MemberCarousel/index.module.css` の `scroll-margin-top` も直す。
+**`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、この値も合わせて直すこと。**
+
+フッターの「メンバー」（`/about#members`）で飛んだときに見出しがヘッダーに隠れないよう、`MemberCarousel` の `.section` に `scroll-margin-top: var(--spacing-16)` を付けている。セクションの上の余白（80px、768px 以下は 64px）と足して、どの幅でもピルの下端から 24px 以上空く。ヘッダーの寸法を変えたら、これも確かめる。
 
 ### 写真の選び方
 
@@ -139,7 +141,9 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ## 5. ヘッダーのナビゲーション（現在地の表示）
 
-ナビの項目は `app/_constants/navigation.ts` に、項目ごとの定数（`ABOUT_NAV_ITEM` など）として定義する。ヘッダーのデスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）は並び順の `NAV_ITEMS` と `CONTACT_NAV_ITEM` を、フッター（`Footer/index.tsx`）は同じ項目の定数を使うので、リンク名はヘッダーとフッターでそろう。項目の名前やリンク先を変えるときはこのファイルだけを直す。ヘッダーに項目を足すときは `NAV_ITEMS` に、フッターにだけあるリンク（メンバー、活動レポート）は `Footer/index.tsx` に書く。
+ナビの項目は `app/_constants/navigation.ts` の `NAV_ITEMS` / `CONTACT_NAV_ITEM` で定義し、デスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）で共有する。項目を増やすときはこのファイルだけを直す。
+
+フッターのナビ（`Footer/index.tsx`）も同じファイルの `FOOTER_NAV_GROUPS` から作る。ヘッダーと同じページへのリンクはヘッダーの項目をそのまま使うので、ラベルを変えるとフッターにも反映される。フッターだけにある「メンバー」は、`/about` のメンバー紹介（`MemberCarousel`）に付けた id（`MEMBERS_SECTION_ID`）へのリンク。「活動レポート」は、活動内容の一覧を活動レポートのカテゴリー（`app/_constants/index.ts` の `REPORTS_CATEGORY_ID`）で絞ったページへのリンク。
 
 ### 現在地の判定
 
