@@ -244,9 +244,9 @@
   transition: var(--transition-base);
 }
 
+/* ラベルの文字色は変えない。Instagram の色は淡い地の上で 4.00:1 で、WCAG 1.4.3 に届かない */
 .snsCardInstagram:hover {
   border-color: #e4405f;
-  color: #e4405f;
 }
 
 .snsCardInstagram:hover .snsCardIcon {
