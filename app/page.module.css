@@ -59,7 +59,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: clamp(3rem, 6vw, 5rem);
   font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   letter-spacing: 0.06em;
   white-space: nowrap;
   z-index: 2;

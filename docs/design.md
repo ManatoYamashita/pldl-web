@@ -88,11 +88,12 @@
 --color-text-primary: #333;         /* ダークグレー */
 --color-text-secondary: #666;       /* ミディアムグレー（#f3f3f3 の上でも 4.5:1 を満たす） */
 --color-text-tertiary: #6e6e6e;     /* グレー - キャプション（#f3f3f3 の上でも 4.5:1 を満たす） */
---color-text-unpainted: #fff;       /* 白テキスト */
+--color-text-unpainted: #fff;       /* 白テキスト - 濃い背景・写真の上（ブランド色の上には使わない） */
 --color-text-error: #d32f2f;        /* エラーテキスト */
 
 /* ボーダー */
---color-border: #ddd;               /* 入力欄、区切り線 */
+--color-border: #ddd;               /* 区切り線、チップ */
+--color-border-input: #888;         /* 入力欄の枠（白で 3.54:1） */
 
 /* ボタン */
 --color-button-primary: #f5a623;    /* プライマリボタン */

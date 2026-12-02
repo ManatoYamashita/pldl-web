@@ -165,7 +165,7 @@
   border-radius: 50%;
   border: none;
   background: var(--color-primary);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   box-shadow: var(--shadow-primary-md);
   cursor: pointer;
   z-index: 2;
