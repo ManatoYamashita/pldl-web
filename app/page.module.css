@@ -194,11 +194,14 @@
   max-width: 480px;
   margin-left: auto;
   margin-right: auto;
+  word-break: auto-phrase;
 }
 
+/* auto-fit は空のトラックを潰すので、カードが何枚でも中央にそろう */
 .snsCards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, 172px);
+  justify-content: center;
   gap: var(--spacing-6);
   max-width: 560px;
   margin: 0 auto;
@@ -241,29 +244,9 @@
   transition: var(--transition-base);
 }
 
-.snsCardX:hover {
-  border-color: #1da1f2;
-  color: #1da1f2;
-}
-
-.snsCardX:hover .snsCardIcon {
-  background: rgba(29, 161, 242, 0.12);
-  color: #1da1f2;
-}
-
-.snsCardFacebook:hover {
-  border-color: #1877f2;
-  color: #1877f2;
-}
-
-.snsCardFacebook:hover .snsCardIcon {
-  background: rgba(24, 119, 242, 0.12);
-  color: #1877f2;
-}
-
+/* ラベルの文字色は変えない。Instagram の色は淡い地の上で 4.00:1 で、WCAG 1.4.3 に届かない */
 .snsCardInstagram:hover {
   border-color: #e4405f;
-  color: #e4405f;
 }
 
 .snsCardInstagram:hover .snsCardIcon {

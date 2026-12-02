@@ -1,19 +1,12 @@
 import Link from 'next/link';
-import { Twitter, Facebook, Instagram } from 'lucide-react';
+import { Instagram } from 'lucide-react';
+import { INSTAGRAM_URL } from '@/app/_constants';
 import FooterLogo from './FooterLogo';
 import CtaReveal from '../CtaReveal';
 import { FOOTER_NAV_GROUPS } from '@/app/_constants/navigation';
 import styles from './index.module.css';
 
-const SOCIALS = [
-  { href: 'https://x.com/', icon: Twitter, label: 'X' },
-  { href: 'https://facebook.com/', icon: Facebook, label: 'Facebook' },
-  {
-    href: 'https://www.instagram.com/playful_learning_design_lab/',
-    icon: Instagram,
-    label: 'Instagram',
-  },
-];
+const SOCIALS = [{ href: INSTAGRAM_URL, icon: Instagram, label: 'Instagram' }];
 
 export default function Footer() {
   return (
