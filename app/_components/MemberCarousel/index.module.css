@@ -1,8 +1,10 @@
 /* セクション全体 */
+/* フッターの /about#members で飛んだとき、見出しが固定ヘッダーに隠れないようにする */
 .section {
   padding: var(--section-gap-lg) 0;
   background: var(--color-bg-secondary);
   overflow: hidden;
+  scroll-margin-top: var(--spacing-16);
 }
 
 .container {

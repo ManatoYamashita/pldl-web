@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import type { Member } from '@/app/_libs/microcms';
 import { optimizeImageUrl, extractName } from '@/app/_libs/utils';
+import { MEMBERS_SECTION_ID } from '@/app/_constants/navigation';
 import styles from './index.module.css';
 
 const CARD_SCROLL_UNIT = 280 + 24; // card width + gap
@@ -130,7 +131,7 @@ export default function MemberCarousel({ members }: Props) {
   if (members.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className={styles.section}>
+    <section ref={sectionRef} id={MEMBERS_SECTION_ID} className={styles.section}>
       <div className={styles.container}>
         <div className={styles.accent} data-member-accent />
         <p className={styles.subEn} data-member-sub-en>
