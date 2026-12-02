@@ -1,3 +1,5 @@
+import { REPORTS_CATEGORY_ID } from '@/app/_constants';
+
 // SNS 自動投稿（Instagram）で使う定数
 
 // Instagram のキャプションの上限（文字数）
@@ -52,7 +54,7 @@ export const INSTAGRAM_IMPORT_MAX_IMAGES = 10;
 export const INSTAGRAM_IMPORT_MAX_ATTEMPTS = 3;
 
 // 下書きに付けるカテゴリ（microCMS の「活動レポート」）。運営者が公開前に直す
-export const INSTAGRAM_IMPORT_CATEGORY_ID = 'reports';
+export const INSTAGRAM_IMPORT_CATEGORY_ID = REPORTS_CATEGORY_ID;
 
 // 下書きの説明文（description）の長さ（文字数）
 export const INSTAGRAM_IMPORT_DESCRIPTION_LENGTH = 120;

@@ -130,7 +130,8 @@ export default function MemberCarousel({ members }: Props) {
   if (members.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className={styles.section}>
+    // id はフッターの「メンバー」（/about#members）の飛び先
+    <section ref={sectionRef} id="members" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.accent} data-member-accent />
         <p className={styles.subEn} data-member-sub-en>

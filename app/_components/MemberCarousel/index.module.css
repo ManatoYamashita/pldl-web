@@ -3,6 +3,9 @@
   padding: var(--section-gap-lg) 0;
   background: var(--color-bg-secondary);
   overflow: hidden;
+  /* /about#members で飛んだとき、見出しを固定ヘッダー（下端は最大 120px）より下に出す。
+     節の中身は画面の上端から 64px + 80px（padding）= 144px より下に来る */
+  scroll-margin-top: var(--spacing-16);
 }
 
 .container {

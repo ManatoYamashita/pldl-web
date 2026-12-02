@@ -1,26 +1,30 @@
 import Link from 'next/link';
 import { Instagram } from 'lucide-react';
-import { INSTAGRAM_URL } from '@/app/_constants';
+import { INSTAGRAM_URL, REPORTS_CATEGORY_ID } from '@/app/_constants';
+import {
+  ABOUT_NAV_ITEM,
+  ACTIVITIES_NAV_ITEM,
+  CONTACT_NAV_ITEM,
+  RECRUIT_NAV_ITEM,
+  SUPPORT_NAV_ITEM,
+} from '@/app/_constants/navigation';
 import FooterLogo from './FooterLogo';
 import CtaReveal from '../CtaReveal';
 import styles from './index.module.css';
 
 const NAV_GROUPS = [
   {
-    title: '活動について',
+    title: 'PLDLについて',
     links: [
-      { href: '/activities', label: '活動内容' },
-      { href: '/#members', label: 'メンバー' },
-      { href: '/news', label: 'ニュース' },
+      ABOUT_NAV_ITEM,
+      { href: '/about#members', label: 'メンバー' },
+      ACTIVITIES_NAV_ITEM,
+      { href: `/activities?category=${REPORTS_CATEGORY_ID}`, label: '活動レポート' },
     ],
   },
   {
-    title: 'サポート',
-    links: [
-      { href: '/support', label: 'サポート' },
-      { href: '/recruit', label: '採用情報' },
-      { href: '/contact', label: 'お問い合わせ' },
-    ],
+    title: '参加・支援',
+    links: [SUPPORT_NAV_ITEM, RECRUIT_NAV_ITEM, CONTACT_NAV_ITEM],
   },
 ];
 
@@ -64,7 +68,7 @@ export default function Footer() {
           </div>
 
           {/* 中央カラム: ナビゲーション */}
-          <nav className={styles.nav}>
+          <nav aria-label="フッター" className={styles.nav}>
             {NAV_GROUPS.map((group) => (
               <div key={group.title} className={styles.navGroup}>
                 <p className={styles.navGroupTitle}>{group.title}</p>
