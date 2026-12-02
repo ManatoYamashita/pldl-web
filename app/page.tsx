@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Twitter, Facebook, Instagram, ExternalLink } from 'lucide-react';
+import { Instagram, ExternalLink } from 'lucide-react';
 import { getReportsList, getCategoryList } from '@/app/_libs/microcms';
-import { TOP_REPORTS_LIMIT, TOP_CATEGORY_NAMES } from '@/app/_constants';
+import { TOP_REPORTS_LIMIT, TOP_CATEGORY_NAMES, INSTAGRAM_URL } from '@/app/_constants';
 import type { Category } from '@/app/_libs/microcms';
 import Hero from '@/app/_components/Hero';
 import ReportsList from '@/app/_components/ReportsList';
@@ -114,37 +114,13 @@ export default async function Page() {
           <div className={styles.snsContainer}>
             <h2 className={styles.sectionTitle}>SNS</h2>
             <p className={styles.snsDescription}>
-              最新の活動情報をSNSで発信しています。ぜひフォローしてください。
+              最新の活動情報をInstagramで発信しています。
+              <br />
+              ぜひフォローしてください。
             </p>
             <div className={styles.snsCards}>
               <Link
-                href="https://x.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.snsCard} ${styles.snsCardX}`}
-                aria-label="X（旧Twitter）を開く"
-              >
-                <span className={styles.snsCardIcon}>
-                  <Twitter size={28} aria-hidden />
-                </span>
-                <span className={styles.snsCardLabel}>X</span>
-                <ExternalLink size={16} className={styles.snsCardArrow} aria-hidden />
-              </Link>
-              <Link
-                href="https://facebook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.snsCard} ${styles.snsCardFacebook}`}
-                aria-label="Facebookを開く"
-              >
-                <span className={styles.snsCardIcon}>
-                  <Facebook size={28} aria-hidden />
-                </span>
-                <span className={styles.snsCardLabel}>Facebook</span>
-                <ExternalLink size={16} className={styles.snsCardArrow} aria-hidden />
-              </Link>
-              <Link
-                href="https://www.instagram.com/playful_learning_design_lab/"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${styles.snsCard} ${styles.snsCardInstagram}`}
