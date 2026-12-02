@@ -143,7 +143,7 @@ app/
 ├── api/             # API ルート（お問い合わせ送信）
 ├── contact/         # お問い合わせ
 ├── privacy-policy/  # プライバシーポリシー
-├── recruit/         # 採用情報
+├── recruit/         # PLDLではたらくということ
 └── support/         # サポート
 
 docs/
