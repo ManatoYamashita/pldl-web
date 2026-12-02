@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { Instagram } from 'lucide-react';
 import { INSTAGRAM_URL } from '@/app/_constants';
+import { FOOTER_NAV_GROUPS } from '@/app/_constants/navigation';
 import FooterLogo from './FooterLogo';
 import CtaReveal from '../CtaReveal';
-import { FOOTER_NAV_GROUPS } from '@/app/_constants/navigation';
 import styles from './index.module.css';
 
 const SOCIALS = [{ href: INSTAGRAM_URL, icon: Instagram, label: 'Instagram' }];

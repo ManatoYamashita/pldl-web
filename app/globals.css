@@ -148,24 +148,6 @@
   --transition-base: 300ms ease;
   --transition-slow: 500ms ease;
   --transition-page: 350ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  /*
-   * 固定ヘッダーのピルの下端（ヘッダーの padding-top ＋ ピルの高さ）。
-   * Header/index.module.css の padding、ピルの padding、ロゴの高さを変えたら直す
-   */
-  --header-bottom: 120px;
-}
-
-@media (max-width: 1080px) {
-  :root {
-    --header-bottom: 104px;
-  }
-}
-
-@media (max-width: 900px) {
-  :root {
-    --header-bottom: 82px;
-  }
 }
 
 * {

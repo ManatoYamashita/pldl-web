@@ -95,19 +95,17 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ### `--hero-header-overlap` の値
 
-ヘッダーの下端（`--header-bottom`）に、Blob の上のはみ出し（`--spacing-8` = 32px）を足した値（`calc(var(--header-bottom) + var(--spacing-8))`）。
+ヘッダーの下端（ヘッダーの `padding-top` ＋ ピルの高さ）に、Blob の上のはみ出し（`--spacing-8` = 32px）を足した値。
 
-`--header-bottom` はヘッダーの `padding-top` ＋ ピルの高さで、`app/globals.css` の `:root` で画面幅ごとに定義している。
-
-| 画面幅 | `--header-bottom` | `--hero-header-overlap` |
+| 画面幅 | ヘッダーの下端 | `--hero-header-overlap` |
 |---|---|---|
-| 1081px 以上 | 120px | 152px |
-| 1080px 以下 | 104px | 136px |
-| 900px 以下 | 82px | 114px |
+| 1081px 以上 | 120px | `calc(120px + var(--spacing-8))` |
+| 1080px 以下 | 104px | `calc(104px + var(--spacing-8))` |
+| 900px 以下 | 82px | `calc(82px + var(--spacing-8))` |
 
-`--header-bottom` は、アンカー（`/about#members` など）で開いたときに要素を固定ヘッダーの下で止める `scroll-margin-top` にも使う。
+**`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、この値も合わせて直すこと。**
 
-**`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、`app/globals.css` の `--header-bottom` も合わせて直すこと。**
+フッターの「メンバー」（`/about#members`）で飛んだときに見出しがヘッダーに隠れないよう、`MemberCarousel` の `.section` に `scroll-margin-top: var(--spacing-16)` を付けている。セクションの上の余白（80px、768px 以下は 64px）と足して、どの幅でもピルの下端から 24px 以上空く。ヘッダーの寸法を変えたら、これも確かめる。
 
 ### 写真の選び方
 
@@ -143,7 +141,9 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ## 5. ヘッダーのナビゲーション（現在地の表示）
 
-ナビの項目は `app/_constants/navigation.ts` の `NAV_ITEMS` / `CONTACT_NAV_ITEM` で定義し、デスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）で共有する。フッターのナビ（`FOOTER_NAV_GROUPS`）も同じファイルで定義する。項目を増やすときはこのファイルだけを直す。
+ナビの項目は `app/_constants/navigation.ts` の `NAV_ITEMS` / `CONTACT_NAV_ITEM` で定義し、デスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）で共有する。項目を増やすときはこのファイルだけを直す。
+
+フッターのナビ（`Footer/index.tsx`）も同じファイルの `FOOTER_NAV_GROUPS` から作る。ヘッダーと同じページへのリンクはヘッダーの項目をそのまま使うので、ラベルを変えるとフッターにも反映される。フッターだけにある「メンバー」は、`/about` のメンバー紹介（`MemberCarousel`）に付けた id（`MEMBERS_SECTION_ID`）へのリンク。
 
 ### 現在地の判定
 
@@ -162,19 +162,6 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 - モバイルメニューの項目に背景色（`--color-current` `#fff8e7`）を敷くと 4.46:1 になり 4.5:1 を下回るので、背景は白のままにする
 - 色に加えて太字でも区別する（WCAG 1.4.1）
 - モバイルメニューの「お問い合わせ」（CTA）は、ボタンの見た目を保つため `aria-current` だけ付けて見た目は変えない。デスクトップの「お問い合わせ」ボタンはナビの外にあるため対象外
-
-### フッターのナビ
-
-`FOOTER_NAV_GROUPS` の 2 グループに分けて並べる。ヘッダーと同じページへのリンクは、ヘッダーと同じ項目の定義を参照するので、ラベルが食い違わない。
-
-| グループ | リンク |
-|---|---|
-| 活動について | 私たちについて（`/about`）、メンバー（`/about#members`）、活動内容（`/activities`） |
-| サポート | 支援する（`/support`）、参加する（`/recruit`）、お問い合わせ（`/contact`） |
-
-「メンバー」は `/about` のメンバー紹介（`MemberCarousel`）を指す。section の `id` は `MEMBERS_SECTION_ID` でリンクと共有し、`scroll-margin-top: var(--header-bottom)` で固定ヘッダーに隠れない位置に止める。microCMS からメンバーを取れなかったときはセクションごと出ないので、`/about` の先頭が開く。
-
-フッターでは現在地を表示しない。
 
 ---
 

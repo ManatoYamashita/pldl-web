@@ -1,4 +1,3 @@
-// ヘッダーとフッターで同じページを指すリンクは、ラベルが食い違わないようにこの定義を共有する
 const ABOUT_NAV_ITEM = { href: '/about', label: '私たちについて' } as const;
 const ACTIVITIES_NAV_ITEM = { href: '/activities', label: '活動内容' } as const;
 const SUPPORT_NAV_ITEM = { href: '/support', label: '支援する' } as const;
@@ -14,9 +13,10 @@ export const NAV_ITEMS = [
 
 export const CONTACT_NAV_ITEM = { href: '/contact', label: 'お問い合わせ' } as const;
 
-// /about のメンバー紹介（MemberCarousel）の id。フッターの「メンバー」のアンカーがこれを指す
+// メンバー紹介（MemberCarousel）に付けた id へのリンク
 export const MEMBERS_SECTION_ID = 'members';
 
+// フッターのナビゲーション。ラベルはヘッダーと同じ項目を使い、食い違わないようにする
 export const FOOTER_NAV_GROUPS = [
   {
     title: '活動について',
