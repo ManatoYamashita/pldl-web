@@ -105,6 +105,8 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 **`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、この値も合わせて直すこと。**
 
+フッターの「メンバー」（`/about#members`）で飛んだときに見出しがヘッダーに隠れないよう、`MemberCarousel` の `.section` に `scroll-margin-top: var(--spacing-16)` を付けている。セクションの上の余白（80px、768px 以下は 64px）と足して、どの幅でもピルの下端から 24px 以上空く。ヘッダーの寸法を変えたら、これも確かめる。
+
 ### 写真の選び方
 
 浮いたヘッダーの裏に入る写真の上端と、横長の帯に切り抜かれる上下は見えない。主な被写体（顔）は、写真の中央から下 2/3 に収まっているものを選ぶ。詳しくは [assets-images.md の 1.4](./assets-images.md#14-ヒーロー用の写真の選び方)。
@@ -140,6 +142,8 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 ## 5. ヘッダーのナビゲーション（現在地の表示）
 
 ナビの項目は `app/_constants/navigation.ts` の `NAV_ITEMS` / `CONTACT_NAV_ITEM` で定義し、デスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）で共有する。項目を増やすときはこのファイルだけを直す。
+
+フッターのナビ（`Footer/index.tsx`）も同じファイルの `FOOTER_NAV_GROUPS` から作る。ヘッダーと同じページへのリンクはヘッダーの項目をそのまま使うので、ラベルを変えるとフッターにも反映される。フッターだけにある「メンバー」は、`/about` のメンバー紹介（`MemberCarousel`）に付けた id（`MEMBERS_SECTION_ID`）へのリンク。
 
 ### 現在地の判定
 
