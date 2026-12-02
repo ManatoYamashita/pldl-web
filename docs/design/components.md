@@ -22,7 +22,7 @@
 
 ### 1.1 ボーダー半径の定義
 
-より柔らかい印象を与えるため、現在の4pxから12pxに変更し、5段階のバリエーションを追加します。
+柔らかい印象を与えるため、標準を 12px とし、5段階のバリエーションを用意する。
 
 ```css
 --border-radius-sm: 8px;      /* 小 - ボタン、バッジ */
@@ -108,9 +108,9 @@
 
 ```css
 /* カラフルシャドウ（アクセント用） */
---shadow-primary-sm: 0 2px 8px rgba(255, 107, 107, 0.2);
---shadow-primary-md: 0 4px 16px rgba(255, 107, 107, 0.25);
---shadow-secondary-md: 0 4px 16px rgba(78, 205, 196, 0.25);
+--shadow-primary-sm: 0 2px 8px rgba(245, 166, 35, 0.2);
+--shadow-primary-md: 0 4px 16px rgba(245, 166, 35, 0.25);
+--shadow-secondary-md: 0 4px 16px rgba(78, 205, 196, 0.3);
 --shadow-tertiary-md: 0 4px 16px rgba(255, 230, 109, 0.3);
 ```
 
@@ -163,12 +163,13 @@
 
 ### 3.1 トランジションの定義
 
-**3段階のトランジション速度**を定義します。
+**3段階のトランジション速度**と、ページ遷移用の1つを定義している。
 
 ```css
---transition-fast: 150ms ease;    /* ホバー効果 */
---transition-base: 300ms ease;    /* 標準アニメーション */
---transition-slow: 500ms ease;    /* ゆっくりとした変化 */
+--transition-fast: 150ms ease;                            /* ホバー効果 */
+--transition-base: 300ms ease;                            /* 標準アニメーション */
+--transition-slow: 500ms ease;                            /* ゆっくりとした変化 */
+--transition-page: 350ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページ遷移 */
 ```
 
 ---
@@ -180,6 +181,7 @@
 | `--transition-fast` | 150ms | 素早い反応 | ホバー効果、色変化 |
 | `--transition-base` | 300ms | 標準的な変化 | シャドウ変化、トランスフォーム |
 | `--transition-slow` | 500ms | ゆっくりとした変化 | モーダルの開閉、フェードイン |
+| `--transition-page` | 350ms | ページ遷移 | `app/template.module.css` のページの入場アニメーション |
 
 ---
 
@@ -228,7 +230,7 @@
 
 ### 4.1 card-default（標準カード）
 
-**現在のスタイル**を洗練させたバージョン。
+背景・ボーダー・小さなシャドウだけの、基本のカード。
 
 ```css
 .cardDefault {
@@ -351,7 +353,7 @@
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-8);
   box-shadow: var(--shadow-primary-md);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   transition: var(--transition-base);
 }
 
@@ -363,7 +365,7 @@
 
 **特徴**:
 - グラデーション背景
-- 白テキスト
+- 濃いテキスト（ブランド色の地に白い文字は基準を満たさない）
 - ホバー時に軽く拡大
 
 **用途**:
@@ -383,7 +385,7 @@
 .buttonPrimary {
   display: inline-block;
   background: var(--color-button-primary);
-  color: var(--color-text-unpainted);
+  color: var(--color-text-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   padding: var(--spacing-3) var(--spacing-6); /* 12px 24px */
@@ -408,7 +410,7 @@
 ```
 
 **特徴**:
-- コーラルレッド背景
+- オレンジの背景に濃い文字（6.23:1。ホバー時の `--color-primary-dark` でも 4.52:1）
 - カラフルシャドウ
 - ホバー時に上方に移動
 - クリック時に元の位置に戻る
@@ -433,7 +435,7 @@
 ```
 
 **特徴**:
-- ターコイズブルー背景
+- ターコイズブルー背景に濃い文字（6.53:1）
 - プライマリボタンと同様の挙動
 
 ---
@@ -446,7 +448,7 @@
 .buttonOutline {
   display: inline-block;
   background: transparent;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   padding: var(--spacing-3) var(--spacing-6);
@@ -459,14 +461,12 @@
 
 .buttonOutline:hover {
   background: var(--color-primary);
-  color: var(--color-text-unpainted);
 }
 ```
 
 **特徴**:
 - 透明背景、カラフルなボーダー
-- ホバー時に背景色が塗られる
-- テキスト色が反転
+- ホバー時に背景色が塗られる。文字は濃いまま
 
 ---
 
@@ -478,7 +478,7 @@
 .buttonText {
   display: inline-block;
   background: transparent;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
   padding: var(--spacing-2) var(--spacing-4);
@@ -486,17 +486,17 @@
   transition: var(--transition-fast);
   cursor: pointer;
   text-decoration: underline;
+  text-decoration-color: var(--color-primary);
 }
 
 .buttonText:hover {
-  color: var(--color-primary-dark);
   text-decoration: none;
 }
 ```
 
 **特徴**:
 - 背景なし、ボーダーなし
-- 下線付き
+- 濃い文字にブランド色の下線（ブランド色の文字は白地で 3:1 に届かない）
 - ホバー時に下線が消える
 
 ---
@@ -513,7 +513,7 @@
 .input {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-input);
   border-radius: var(--border-radius);
   font-size: var(--font-size-md);
   font-family: var(--font-sans);
@@ -533,7 +533,7 @@
 ```
 
 **特徴**:
-- 標準的なボーダー
+- 枠は `--color-border-input`（`#888`）。入力欄は範囲を示すのが枠だけなので、背景と 3:1 以上にする（WCAG 1.4.11）。`--color-border`（`#ddd`、白で 1.36:1）は使わない
 - フォーカス時は濃いフォーカスリング（[7. フォーカスリング](#7-フォーカスリング)）
 - プレースホルダーはライトグレー
 
@@ -610,9 +610,8 @@
 - **カラーシステム**: [`docs/design/color-system.md`](./color-system.md)
 - **タイポグラフィ**: [`docs/design/typography.md`](./typography.md)
 - **スペーシング＆レイアウト**: [`docs/design/spacing-layout.md`](./spacing-layout.md)
-- **実装ガイドライン**: [`docs/design/implementation-guide.md`](./implementation-guide.md)
 
 ---
 
-**最終更新日**: 2026-02-22
+**最終更新日**: 2026-12-01
 **作成者**: Claude Code（フリーザ様）

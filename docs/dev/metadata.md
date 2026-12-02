@@ -36,3 +36,12 @@ microCMS の Meta はトップの title や canonical も持つ、トップ用�
 ## 確認のしかた
 
 `pnpm build` と `pnpm start` のあと、各ページの HTML で `og:*`・`twitter:*`・`<link rel="canonical">` を確かめる。デプロイ後は、Facebook のシェアデバッガーなどで実際のカードを見る。
+
+## AI 向けの案内（llms.txt）
+
+`public/llms.txt` は、AI がサイトの内容をつかむための案内（[llms.txt](https://llmstxt.org/) の書式）。`https://pldl.or.jp/llms.txt` で配信される。
+
+- サイトに載っている内容だけを書く。組織・Vision・Mission・事業・各ページの説明は、サイトの文言（`app/_components/PlaceSection`・`VisionSection`・`MissionSection`、`app/_constants/businesses.ts`、各ページの `description` など）に合わせる
+- 事業計画書（`docs/business/business-plan.md`）にしか無い情報（開放時間・月謝など）は書かない。サイトで確かめられず、古くなっても気づけないため
+- `docs/` のドキュメントにはリンクしない（サイトでは配信しておらず、GitHub の URL にしても中身は開発者向けか、作成時点の計画のため）
+- ページ・事業・組織の情報を変えたら、`llms.txt` も直す

@@ -49,6 +49,9 @@
   --color-border-dark: #333;
   --color-border: #ddd;
   --color-border-light: #f3f3f3;
+  /* 入力欄の枠。範囲を示すのが枠だけなので、隣の色と 3:1 以上にする（WCAG 1.4.11）。
+     白で 3.54:1、#f9f9f9 で 3.37:1、#f3f3f3 で 3.19:1 */
+  --color-border-input: #888;
 
   /* ボタンカラー */
   --color-button-primary: #f5a623;

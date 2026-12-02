@@ -105,7 +105,7 @@
     border-radius: 9999px;
     font-size: 1rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--color-text-primary);
     background: linear-gradient(135deg, #ff9a56 0%, #ffd9a0 100%);
     background-size: 200% 200%;
     background-position: 0% 50%;
@@ -118,9 +118,13 @@
       box-shadow var(--transition-base);
   }
 
-  .ctaItem a:hover {
+  /*
+   * .items li a:hover より詳細度を上げて、地を確実に白にする。
+   * 一般の項目のホバーの地（rgba(0, 0, 0, 0.04)）だと、濃いオレンジの文字が 4.32:1 になり 4.5:1 を下回る。
+   */
+  .items .ctaItem a:hover {
     background: #ffffff;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border: 2px solid var(--color-primary);
     box-shadow: none;
     transform: none;

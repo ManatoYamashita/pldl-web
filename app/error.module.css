@@ -40,7 +40,7 @@
   padding: 12px 32px;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   background: transparent;
   border: 2px solid var(--color-primary);
   border-radius: var(--border-radius-full);
@@ -52,7 +52,7 @@
 
 .retryButton:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 640px) {

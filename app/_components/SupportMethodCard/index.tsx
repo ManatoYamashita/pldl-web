@@ -144,7 +144,7 @@ export default function SupportMethodCard({ method, index }: Props) {
         />
       </div>
       <div className={styles.cardContent}>
-        <span className={styles.cardNumber} data-card-number>
+        <span className={styles.cardNumber} data-card-number aria-hidden="true">
           {method.number}
         </span>
         <h3 className={styles.cardTitle} data-card-title>
