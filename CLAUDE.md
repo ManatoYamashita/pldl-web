@@ -164,7 +164,7 @@ App Router を採用しており、`app/` ディレクトリ配下のファイ�
 | `/support`・`/recruit` | `public, s-maxage=60, stale-while-revalidate=300`。`?dk` 付きは `no-store, must-revalidate` |
 | `/activities` 配下 | 常に `no-store, must-revalidate`（キャッシュしない） |
 
-**`/activities` 配下は CDN にキャッシュさせない。** CSP の nonce をリクエストごとに作るため。Vercel は proxy をキャッシュより前に実行するので、キャッシュから返した HTML の nonce と CSP ヘッダーの nonce が食い違い、Next.js のスクリプトがすべてブロックされる（ページ遷移のオーバーレイが消えず、画面がオレンジ一色のままになる）。表示のたびにサーバーで描画し、microCMS を呼ぶ。
+**`/activities` 配下は CDN にキャッシュさせない。** CSP の nonce をリクエストごとに作るため。Vercel は proxy をキャッシュより前に実行するので、キャッシュから返した HTML の nonce と CSP ヘッダーの nonce が食い違い、Next.js のスクリプトがすべてブロックされる（ページは表示されるが、モバイルメニューやカルーセルなど JavaScript で動く部分がすべて止まる）。表示のたびにサーバーで描画し、microCMS を呼ぶ。
 
 microCMS 管理画面のプレビュー機能（`?dk`）と連携し、下書きコンテンツの確認が可能。
 
@@ -337,7 +337,7 @@ sharp は HEIC / HEIF を読めないため、microCMS の画像 URL はその�
 - `VisionSection` / `MissionSection` - トップページのビジョン・ミッションセクション
 - `BusinessCard` - 事業カードコンポーネント
 - `MemberCarousel` - メンバーカルーセル
-- `PageTransition` / `ScrollReveal` - ページトランジション・スクロールアニメーション
+- `ScrollReveal` - スクロールアニメーション
 
 ## ファイル命名規則
 

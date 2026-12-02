@@ -169,7 +169,7 @@
 --transition-fast: 150ms ease;                            /* ホバー効果 */
 --transition-base: 300ms ease;                            /* 標準アニメーション */
 --transition-slow: 500ms ease;                            /* ゆっくりとした変化 */
---transition-page: 350ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページ遷移 */
+--transition-page: 250ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページ遷移 */
 ```
 
 ---
@@ -181,7 +181,7 @@
 | `--transition-fast` | 150ms | 素早い反応 | ホバー効果、色変化 |
 | `--transition-base` | 300ms | 標準的な変化 | シャドウ変化、トランスフォーム |
 | `--transition-slow` | 500ms | ゆっくりとした変化 | モーダルの開閉、フェードイン |
-| `--transition-page` | 350ms | ページ遷移 | `app/template.module.css` のページの入場アニメーション |
+| `--transition-page` | 250ms | ページ遷移 | `app/template.module.css` のページの入場アニメーション（待ち時間なしで、フェードと 12px の浮き上がり） |
 
 ---
 
@@ -613,5 +613,5 @@
 
 ---
 
-**最終更新日**: 2026-12-01
+**最終更新日**: 2026-12-02
 **作成者**: Claude Code（フリーザ様）

@@ -103,7 +103,7 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 | 1080px 以下 | 104px | `calc(104px + var(--spacing-8))` |
 | 900px 以下 | 82px | `calc(82px + var(--spacing-8))` |
 
-**`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、この値も合わせて直すこと。**
+**`app/_components/Header/index.module.css` の `padding`、ピルの `padding`、ロゴの高さを変えたら、この値も合わせて直すこと。** ヘッダーの下端が 144px を超える場合は、`/about#members` で飛んだときにメンバー紹介の見出しが隠れないよう、`MemberCarousel/index.module.css` の `scroll-margin-top` も直す。
 
 ### 写真の選び方
 
@@ -139,7 +139,7 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ## 5. ヘッダーのナビゲーション（現在地の表示）
 
-ナビの項目は `app/_constants/navigation.ts` の `NAV_ITEMS` / `CONTACT_NAV_ITEM` で定義し、デスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）で共有する。項目を増やすときはこのファイルだけを直す。
+ナビの項目は `app/_constants/navigation.ts` に、項目ごとの定数（`ABOUT_NAV_ITEM` など）として定義する。ヘッダーのデスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）は並び順の `NAV_ITEMS` と `CONTACT_NAV_ITEM` を、フッター（`Footer/index.tsx`）は同じ項目の定数を使うので、リンク名はヘッダーとフッターでそろう。項目の名前やリンク先を変えるときはこのファイルだけを直す。ヘッダーに項目を足すときは `NAV_ITEMS` に、フッターにだけあるリンク（メンバー、活動レポート）は `Footer/index.tsx` に書く。
 
 ### 現在地の判定
 
@@ -163,7 +163,7 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ## 6. 表示の確認方法
 
-ヘッドレスのブラウザでは GSAP のアニメーション（Blob の円形リビール、ページ遷移）が途中で止まる。レイアウトを確かめるときは、reduced-motion をエミュレートしてアニメーションを飛ばす。
+ヘッドレスのブラウザでは GSAP のアニメーション（Blob の円形リビールなど）が途中で止まる。レイアウトを確かめるときは、reduced-motion をエミュレートしてアニメーションを飛ばす。
 
 ```bash
 agent-browser set device "iPhone 12"
@@ -199,5 +199,5 @@ agent-browser screenshot ./recruit-390.png
 
 ---
 
-**最終更新日**: 2026-11-29
+**最終更新日**: 2026-12-02
 **作成者**: Claude Code（フリーザ様）

@@ -179,7 +179,7 @@ docs/
   - withBlob の構成（写真とタイトルの縦積み、100svh、Blob の幅）
   - 写真の切り抜き位置と `--hero-header-overlap`（ヘッダーの寸法を変えたら合わせて直す）
   - ヘッダーのロゴ（`<video>` の寸法指定、モバイルでの広げ方）
-  - ヘッダーのナビ（項目の一元管理、`aria-current` による現在地の表示）
+  - ヘッダーとフッターのナビ（項目の一元管理、`aria-current` による現在地の表示）
   - 表示の確認方法（agent-browser + reduced-motion）
 
 - **[assets-images.md](./design/assets-images.md)** - 画像＆イラストガイドライン
@@ -197,4 +197,4 @@ docs/
 
 ---
 
-最終更新日: 2026-12-01
+最終更新日: 2026-12-02
