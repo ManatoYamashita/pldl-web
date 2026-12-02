@@ -1,6 +1,8 @@
 /* セクション全体 */
 .section {
   padding: var(--section-gap-lg) 0;
+  /* /about#members で開いたとき、固定ヘッダーの裏に見出しが隠れないようヘッダーの下端で止める */
+  scroll-margin-top: var(--header-bottom);
   background: var(--color-bg-secondary);
   overflow: hidden;
 }

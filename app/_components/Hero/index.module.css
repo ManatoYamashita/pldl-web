@@ -81,24 +81,9 @@
   object-fit: cover;
 }
 
-/*
- * ヘッダーが Blob に重なる高さ（ヘッダーの下端 + Blob の上のはみ出し）。
- * 値は Header/index.module.css の padding とピルの高さから求めている。
- */
+/* ヘッダーが Blob に重なる高さ（ヘッダーの下端 + Blob の上のはみ出し） */
 .withBlob {
-  --hero-header-overlap: calc(120px + var(--spacing-8));
-}
-
-@media (max-width: 1080px) {
-  .withBlob {
-    --hero-header-overlap: calc(104px + var(--spacing-8));
-  }
-}
-
-@media (max-width: 900px) {
-  .withBlob {
-    --hero-header-overlap: calc(82px + var(--spacing-8));
-  }
+  --hero-header-overlap: calc(var(--header-bottom) + var(--spacing-8));
 }
 
 @keyframes heroFadeUp {

@@ -2,26 +2,8 @@ import Link from 'next/link';
 import { Twitter, Facebook, Instagram } from 'lucide-react';
 import FooterLogo from './FooterLogo';
 import CtaReveal from '../CtaReveal';
+import { FOOTER_NAV_GROUPS } from '@/app/_constants/navigation';
 import styles from './index.module.css';
-
-const NAV_GROUPS = [
-  {
-    title: '活動について',
-    links: [
-      { href: '/activities', label: '活動内容' },
-      { href: '/#members', label: 'メンバー' },
-      { href: '/news', label: 'ニュース' },
-    ],
-  },
-  {
-    title: 'サポート',
-    links: [
-      { href: '/support', label: 'サポート' },
-      { href: '/recruit', label: '採用情報' },
-      { href: '/contact', label: 'お問い合わせ' },
-    ],
-  },
-];
 
 const SOCIALS = [
   { href: 'https://x.com/', icon: Twitter, label: 'X' },
@@ -72,7 +54,7 @@ export default function Footer() {
 
           {/* 中央カラム: ナビゲーション */}
           <nav className={styles.nav}>
-            {NAV_GROUPS.map((group) => (
+            {FOOTER_NAV_GROUPS.map((group) => (
               <div key={group.title} className={styles.navGroup}>
                 <p className={styles.navGroupTitle}>{group.title}</p>
                 <ul className={styles.navList}>
