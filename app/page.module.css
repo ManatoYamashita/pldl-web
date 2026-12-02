@@ -241,9 +241,9 @@
   transition: var(--transition-base);
 }
 
+/* ラベルの文字色は変えない。各サービスの色は淡い地の上で 2.80〜4.19:1 で、WCAG 1.4.3 に届かない */
 .snsCardX:hover {
   border-color: #1da1f2;
-  color: #1da1f2;
 }
 
 .snsCardX:hover .snsCardIcon {
@@ -253,7 +253,6 @@
 
 .snsCardFacebook:hover {
   border-color: #1877f2;
-  color: #1877f2;
 }
 
 .snsCardFacebook:hover .snsCardIcon {
@@ -263,7 +262,6 @@
 
 .snsCardInstagram:hover {
   border-color: #e4405f;
-  color: #e4405f;
 }
 
 .snsCardInstagram:hover .snsCardIcon {
