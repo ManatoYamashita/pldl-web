@@ -60,7 +60,3 @@ PLDLはこどもたちのサードプレイスとなり、子供たちの学ぶ�
 - [PLDLではたらくということ](/recruit): PLDLで働く意義と、ボランティアから始めて経験を積むと有給スタッフとしても活動できるステップアップ制度の紹介
 - [お問い合わせ](/contact): お問い合わせフォーム。送信した内容は運営者にメールで届き、通常3営業日以内に返信する。ファイルも添付できる
 - [プライバシーポリシー](/privacy-policy): 個人情報の取り扱いに関する方針
-
-## Docs
-
-- [事業計画書](https://raw.githubusercontent.com/ManatoYamashita/pldl-web/main/docs/business/business-plan.md): 作成時点の計画。応募理由、各事業の詳細、5か年計画、組織図、活動実績
