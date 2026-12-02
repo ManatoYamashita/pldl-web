@@ -134,7 +134,8 @@
     transform: scale(0.97);
   }
 
-  .ctaItem a:focus-visible {
+  /* .items li a:focus-visible より詳細度を上げないと、角丸 12px・内側のリングに上書きされて丸いボタンの形が崩れる */
+  .items .ctaItem a:focus-visible {
     outline: 3px solid var(--color-text-primary);
     outline-offset: 2px;
     border-radius: 9999px;
