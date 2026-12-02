@@ -11,6 +11,9 @@ export const DEFAULT_OG_IMAGE_FALLBACK = '/ogp.jpg';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
+// 運用している SNS は Instagram だけ。トップの SNS 欄・フッター・構造化データの sameAs で共有する
+export const INSTAGRAM_URL = 'https://www.instagram.com/playful_learning_design_lab/';
+
 // 1ページの活動レポート表示件数
 export const REPORTS_LIST_LIMIT = 10;
 

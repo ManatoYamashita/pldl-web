@@ -9,6 +9,7 @@ import {
   SITE_DESCRIPTION,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
+  INSTAGRAM_URL,
 } from '@/app/_constants';
 import Footer from '@/app/_components/Footer';
 import GoogleAnalytics from '@/app/_components/GoogleAnalytics';
@@ -127,7 +128,7 @@ export default async function RootLayout({ children }: Props) {
           streetAddress: '笠懸町鹿3616-1',
         },
         nonprofitStatus: 'NonprofitNPOC',
-        sameAs: ['https://www.instagram.com/playful_learning_design_lab/'],
+        sameAs: [INSTAGRAM_URL],
       },
       {
         '@type': 'WebSite',
