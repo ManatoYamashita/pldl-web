@@ -1,6 +1,6 @@
 # PLDLデザインシステム
 
-**最終更新日**: 2026-11-28
+**最終更新日**: 2026-12-02
 
 ---
 
@@ -187,7 +187,7 @@
 --transition-fast: 150ms ease;                            /* ホバー効果 */
 --transition-base: 300ms ease;                            /* 標準アニメーション */
 --transition-slow: 500ms ease;                            /* ゆっくりとした変化 */
---transition-page: 350ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページ遷移（app/template.module.css） */
+--transition-page: 250ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページ遷移（app/template.module.css） */
 ```
 
 ---
@@ -330,5 +330,5 @@
 
 ---
 
-**最終更新日**: 2026-11-28
+**最終更新日**: 2026-12-02
 **作成者**: Claude Code（フリーザ様）

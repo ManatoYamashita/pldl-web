@@ -46,7 +46,7 @@ export default function Footer() {
           </div>
 
           {/* 中央カラム: ナビゲーション */}
-          <nav className={styles.nav}>
+          <nav aria-label="フッター" className={styles.nav}>
             {FOOTER_NAV_GROUPS.map((group) => (
               <div key={group.title} className={styles.navGroup}>
                 <p className={styles.navGroupTitle}>{group.title}</p>

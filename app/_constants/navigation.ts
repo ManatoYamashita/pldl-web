@@ -1,3 +1,5 @@
+import { REPORTS_CATEGORY_ID } from '@/app/_constants';
+
 const ABOUT_NAV_ITEM = { href: '/about', label: '私たちについて' } as const;
 const ACTIVITIES_NAV_ITEM = { href: '/activities', label: '活動内容' } as const;
 const SUPPORT_NAV_ITEM = { href: '/support', label: '支援する' } as const;
@@ -24,6 +26,7 @@ export const FOOTER_NAV_GROUPS = [
       ABOUT_NAV_ITEM,
       { href: `/about#${MEMBERS_SECTION_ID}`, label: 'メンバー' },
       ACTIVITIES_NAV_ITEM,
+      { href: `/activities?category=${REPORTS_CATEGORY_ID}`, label: '活動レポート' },
     ],
   },
   {

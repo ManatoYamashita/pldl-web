@@ -10,14 +10,11 @@
 }
 
 .wrapper {
-  opacity: 0;
-  animation: pageEnter var(--transition-page) forwards;
-  animation-delay: 850ms;
+  animation: pageEnter var(--transition-page) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wrapper {
-    opacity: 1;
     animation: none;
   }
 }

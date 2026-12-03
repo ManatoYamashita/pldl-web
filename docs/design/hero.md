@@ -143,7 +143,7 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ナビの項目は `app/_constants/navigation.ts` の `NAV_ITEMS` / `CONTACT_NAV_ITEM` で定義し、デスクトップ（`Header/HeaderNav.tsx`）とモバイルメニュー（`Menu/index.tsx`）で共有する。項目を増やすときはこのファイルだけを直す。
 
-フッターのナビ（`Footer/index.tsx`）も同じファイルの `FOOTER_NAV_GROUPS` から作る。ヘッダーと同じページへのリンクはヘッダーの項目をそのまま使うので、ラベルを変えるとフッターにも反映される。フッターだけにある「メンバー」は、`/about` のメンバー紹介（`MemberCarousel`）に付けた id（`MEMBERS_SECTION_ID`）へのリンク。
+フッターのナビ（`Footer/index.tsx`）も同じファイルの `FOOTER_NAV_GROUPS` から作る。ヘッダーと同じページへのリンクはヘッダーの項目をそのまま使うので、ラベルを変えるとフッターにも反映される。フッターだけにある「メンバー」は、`/about` のメンバー紹介（`MemberCarousel`）に付けた id（`MEMBERS_SECTION_ID`）へのリンク。「活動レポート」は、活動内容の一覧を活動レポートのカテゴリー（`app/_constants/index.ts` の `REPORTS_CATEGORY_ID`）で絞ったページへのリンク。
 
 ### 現在地の判定
 
@@ -167,7 +167,7 @@ Blob の上端は `margin-top: calc(-1 * var(--spacing-8))` でヘッダーの�
 
 ## 6. 表示の確認方法
 
-ヘッドレスのブラウザでは GSAP のアニメーション（Blob の円形リビール、ページ遷移）が途中で止まる。レイアウトを確かめるときは、reduced-motion をエミュレートしてアニメーションを飛ばす。
+ヘッドレスのブラウザでは GSAP のアニメーション（Blob の円形リビールなど）が途中で止まる。レイアウトを確かめるときは、reduced-motion をエミュレートしてアニメーションを飛ばす。
 
 ```bash
 agent-browser set device "iPhone 12"
@@ -203,5 +203,5 @@ agent-browser screenshot ./recruit-390.png
 
 ---
 
-**最終更新日**: 2026-11-29
+**最終更新日**: 2026-12-02
 **作成者**: Claude Code（フリーザ様）

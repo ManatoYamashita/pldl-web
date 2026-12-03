@@ -147,7 +147,7 @@
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
   --transition-slow: 500ms ease;
-  --transition-page: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-page: 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
