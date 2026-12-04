@@ -125,6 +125,22 @@ export default function Page() {
           </a>
           をご覧ください。
         </p>
+        <p className={styles.text}>
+          お問い合わせフォームでは、自動送信による迷惑な送信を防ぐために、Cloudflare, Inc.
+          が提供する「Cloudflare Turnstile」を使用しています。Turnstile
+          は、送信者が人かどうかを判定するために、お使いのブラウザや端末に関する情報（IP
+          アドレスなど）を Cloudflare に送信します。送信された情報は Cloudflare
+          のプライバシーポリシーに基づいて管理されます。詳しくは
+          <a
+            className={styles.link}
+            href="https://www.cloudflare.com/privacypolicy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cloudflare のプライバシーポリシー
+          </a>
+          をご覧ください。
+        </p>
       </section>
 
       <section className={styles.section}>
@@ -159,6 +175,8 @@ export default function Page() {
         2026年3月15日 制定
         <br />
         2026年11月23日 改定
+        <br />
+        2026年12月4日 改定
       </p>
     </div>
   );
