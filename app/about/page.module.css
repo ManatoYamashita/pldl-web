@@ -186,7 +186,7 @@
   width: 5.5em;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-text);
+  color: var(--color-primary-dark);
   letter-spacing: 0.02em;
 }
 
@@ -340,7 +340,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-text);
+  color: var(--color-primary-dark);
   letter-spacing: 0.08em;
 }
 
@@ -446,7 +446,7 @@
 .reportYearLabel {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-text);
+  color: var(--color-primary-dark);
   display: flex;
   align-items: baseline;
   gap: var(--spacing-2);

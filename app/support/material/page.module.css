@@ -177,8 +177,8 @@
   font-family: var(--font-display);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
-  background: rgba(78, 205, 196, 0.2);
+  color: var(--color-secondary);
+  background: rgba(78, 205, 196, 0.1);
   padding: 2px 10px;
   border-radius: var(--border-radius-full);
   margin-bottom: var(--spacing-3);

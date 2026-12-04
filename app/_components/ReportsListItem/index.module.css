@@ -22,7 +22,7 @@
 }
 
 .link:hover .title {
-  color: var(--color-primary-text);
+  color: var(--color-primary);
 }
 
 .imageContainer {

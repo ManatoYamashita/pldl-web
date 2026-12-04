@@ -33,7 +33,7 @@
   font-family: var(--font-display);
   font-size: clamp(4rem, 10vw, 6rem);
   font-weight: var(--font-weight-extrabold);
-  color: var(--color-primary-text);
+  color: var(--color-primary);
   line-height: 1;
 }
 
@@ -106,8 +106,6 @@
   position: relative;
 }
 
-/* 装飾の透かし。薄さは opacity ではなく色の透明度で付ける。
-   SupportMethodCard の表示アニメーションが opacity を 1 に書き換えるため */
 .cardNumber {
   font-family: var(--font-display);
   font-size: var(--font-size-3xl);
@@ -156,7 +154,7 @@
   box-shadow: 0 8px 24px rgba(245, 166, 35, 0.25);
 }
 .primary .cardNumber {
-  color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  color: var(--color-primary);
 }
 .primary .cardTitle::before {
   background: var(--color-primary);
@@ -169,7 +167,7 @@
   box-shadow: 0 8px 24px rgba(78, 205, 196, 0.25);
 }
 .secondary .cardNumber {
-  color: color-mix(in srgb, var(--color-secondary) 15%, transparent);
+  color: var(--color-secondary);
 }
 .secondary .cardTitle::before {
   background: var(--color-secondary);
@@ -182,7 +180,7 @@
   box-shadow: 0 8px 24px rgba(255, 230, 109, 0.25);
 }
 .tertiary .cardNumber {
-  color: color-mix(in srgb, var(--color-tertiary-dark) 15%, transparent);
+  color: var(--color-tertiary-dark);
 }
 .tertiary .cardTitle::before {
   background: var(--color-tertiary);
@@ -195,7 +193,7 @@
   box-shadow: 0 8px 24px rgba(167, 139, 250, 0.25);
 }
 .accent .cardNumber {
-  color: color-mix(in srgb, var(--color-accent-purple) 15%, transparent);
+  color: var(--color-accent-purple);
 }
 .accent .cardTitle::before {
   background: var(--color-accent-purple);

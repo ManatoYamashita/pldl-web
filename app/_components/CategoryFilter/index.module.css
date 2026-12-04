@@ -47,7 +47,7 @@
 .chipSelected {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--color-text-primary);
+  color: #fff;
   box-shadow: var(--shadow-primary-sm);
 }
 
