@@ -466,7 +466,7 @@
 }
 
 .highlight {
-  color: var(--color-primary-text);
+  color: var(--color-primary);
 }
 
 .showcaseSub {
@@ -504,7 +504,7 @@
   border: none;
   border-radius: var(--border-radius-full);
   background: var(--color-primary);
-  color: var(--color-text-primary);
+  color: #fff;
   font-family: var(--font-sans);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
@@ -533,7 +533,7 @@
   align-items: center;
   gap: var(--spacing-5);
   background: var(--color-primary);
-  color: var(--color-text-primary);
+  color: #fff;
   border-radius: var(--border-radius-full);
   padding: var(--spacing-6) var(--spacing-12);
   font-family: var(--font-sans);
@@ -553,8 +553,7 @@
   display: block;
   width: 1px;
   height: 1.2em;
-  background: currentColor;
-  opacity: 0.4;
+  background: rgba(255, 255, 255, 0.5);
   flex-shrink: 0;
 }
 

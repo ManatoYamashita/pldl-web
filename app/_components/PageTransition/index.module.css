@@ -1,0 +1,66 @@
+/*
+ * 各帯は「左から入る 600ms → 覆ったまま 240ms → 右へ抜ける 500ms」の同じ動きを、80ms ずつずらして流す。
+ * 4 本目が覆い切るのは 840ms で、本文はその直後（template.module.css の 850ms）から出る。
+ */
+@keyframes wipe {
+  0% {
+    transform: translateX(-100%);
+    /* easeInOutQuad */
+    animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  }
+  44.776% {
+    transform: translateX(0);
+  }
+  62.687% {
+    transform: translateX(0);
+    /* easeOutQuad */
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.container {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: wipe 1340ms both;
+}
+
+.layer1 {
+  background: var(--color-primary);
+  z-index: 4;
+}
+
+.layer2 {
+  background: var(--color-tertiary);
+  z-index: 3;
+  animation-delay: 80ms;
+}
+
+.layer3 {
+  background: var(--color-secondary);
+  z-index: 2;
+  animation-delay: 160ms;
+}
+
+.layer4 {
+  background: var(--color-accent-purple);
+  z-index: 1;
+  animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    display: none;
+  }
+}

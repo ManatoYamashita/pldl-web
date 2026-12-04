@@ -237,7 +237,7 @@ import { Play, Users, BookOpen } from '@phosphor-icons/react';
 <BookOpen size={20} weight="light" color="#ffe66d" />
 ```
 
-意味を伝えるアイコンは、背景とのコントラストを 3:1 以上にする（WCAG 1.4.11）。ブランド色はどれも白とのコントラストが 3:1 に届かないため、白地に置くときは飾りとして使うか、濃い色にする（[`color-system.md`](./color-system.md#5-カラーアクセシビリティ)）。
+アイコンの色も、文字と同じく見た目を優先してブランド色を使う（[`color-system.md`](./color-system.md#51-方針)）。
 
 ---
 
@@ -547,5 +547,5 @@ import { Play, Users, BookOpen } from '@phosphor-icons/react';
 
 ---
 
-**最終更新日**: 2026-11-29
+**最終更新日**: 2026-12-04
 **作成者**: Claude Code（フリーザ様）

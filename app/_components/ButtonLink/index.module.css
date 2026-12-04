@@ -49,7 +49,7 @@
   background: linear-gradient(135deg, #ff9a56 0%, #ffd9a0 100%);
   background-size: 200% 200%;
   background-position: 0% 50%;
-  color: var(--color-text-primary);
+  color: #ffffff;
   box-shadow: 0 4px 16px rgba(255, 154, 86, 0.3);
 }
 
@@ -62,7 +62,7 @@
 /* セカンダリボタン（単色ターコイズブルー） */
 .buttonSecondary {
   background: #4ecdc4;
-  color: var(--color-text-primary);
+  color: #ffffff;
   box-shadow: 0 4px 16px rgba(78, 205, 196, 0.3);
 }
 
@@ -75,32 +75,31 @@
 /* アウトラインボタン（透明背景 + カラフルボーダー） */
 .buttonOutline {
   background: transparent;
-  color: var(--color-text-primary);
+  color: #ff6b6b;
   border: 3px solid #ff6b6b;
   box-shadow: none;
 }
 
 .buttonOutline:hover {
   background: #ff6b6b;
-  color: var(--color-text-primary);
+  color: #ffffff;
   border-color: #ff6b6b;
   box-shadow: 0 4px 16px rgba(255, 107, 107, 0.25);
   transform: translateY(-2px);
 }
 
 /* テキストボタン（最小限のスタイル） */
-/* 文字は濃い色にし、ブランド色は下線に回す（コーラルの文字は白地で 2.78:1 しかない） */
 .buttonText {
   background: transparent;
-  color: var(--color-text-primary);
+  color: #ff6b6b;
   padding: 8px 16px;
   text-decoration: underline;
-  text-decoration-color: #ff6b6b;
   text-underline-offset: 4px;
   box-shadow: none;
 }
 
 .buttonText:hover {
+  color: #e85555;
   text-decoration: none;
   transform: none;
 }

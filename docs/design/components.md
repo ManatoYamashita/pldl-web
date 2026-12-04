@@ -163,13 +163,13 @@
 
 ### 3.1 トランジションの定義
 
-**3段階のトランジション速度**と、ページ遷移用の1つを定義している。
+**3段階のトランジション速度**と、ページの入場用の1つを定義している。
 
 ```css
 --transition-fast: 150ms ease;                            /* ホバー効果 */
 --transition-base: 300ms ease;                            /* 標準アニメーション */
 --transition-slow: 500ms ease;                            /* ゆっくりとした変化 */
---transition-page: 250ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページ遷移 */
+--transition-page: 250ms cubic-bezier(0.22, 1, 0.36, 1);  /* ページの入場 */
 ```
 
 ---
@@ -181,11 +181,32 @@
 | `--transition-fast` | 150ms | 素早い反応 | ホバー効果、色変化 |
 | `--transition-base` | 300ms | 標準的な変化 | シャドウ変化、トランスフォーム |
 | `--transition-slow` | 500ms | ゆっくりとした変化 | モーダルの開閉、フェードイン |
-| `--transition-page` | 250ms | ページ遷移 | `app/template.module.css` のページの入場アニメーション（待ち時間なしで、フェードと 12px の浮き上がり） |
+| `--transition-page` | 250ms | ページの入場 | `app/template.module.css` の本文の入場アニメーション（フェードと 12px の浮き上がり） |
 
 ---
 
-### 3.3 使用例
+### 3.3 ページを開いたときの帯（PageTransition）
+
+ページを開いたとき（初回表示・再読み込み・外のサイトからの移動）だけ、4 色の帯が画面を横切る。サイト内のリンク移動では流さず、本文は `--transition-page` のフェードだけで待たずに出す。
+
+| 項目 | 値 |
+|------|-----|
+| 実装 | `app/_components/PageTransition/`（CSS アニメーション）。`app/layout.tsx` に置く |
+| 帯の色（上から） | `--color-primary` → `--color-tertiary` → `--color-secondary` → `--color-accent-purple` |
+| 1 本の動き | 左から入る 600ms（easeInOutQuad）→ 覆ったまま 240ms → 右へ抜ける 500ms（easeOutQuad） |
+| ずらし | 80ms ずつ（4 本目が覆い切るのは 840ms、抜け切るのは 1580ms） |
+| 本文 | 帯が覆い切った 850ms から `--transition-page` でフェードイン |
+| 重なり | `z-index: 1001`（ヘッダーの 1000 より上） |
+| 動きを減らす設定 | 帯を出さず、本文の入場アニメーションもしない |
+
+- **リンク移動で流れない仕組み**: ルートレイアウトはサイト内のリンク移動で作り直されないので、そこに置いた帯はフルロードのときだけ描画される。`app/template.tsx` に置くと、リンク移動のたびに作り直されて毎回流れる
+- **本文を待たせる仕組み**: `app/template.module.css` が `body:has([data-page-transition])` のときだけ本文の `animation-delay` を 850ms にする。帯は流れ終わると DOM から外れるので、その後のリンク移動の本文は待たない
+- **水和との関係**: 帯は CSS アニメーションなので、JavaScript の読み込みを待たずに最初の描画から動く。流れ終わりは `getAnimations()` の `finished` で待つため、水和が帯より遅くても帯は外れる（`animationend` だと取り逃す）
+- 最初の表示は帯のぶん約 0.8 秒遅れる。楽しさを優先して受け入れている
+
+---
+
+### 3.4 使用例
 
 **ホバー効果**:
 ```css
@@ -353,7 +374,7 @@
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-8);
   box-shadow: var(--shadow-primary-md);
-  color: var(--color-text-primary);
+  color: var(--color-text-unpainted);
   transition: var(--transition-base);
 }
 
@@ -365,7 +386,7 @@
 
 **特徴**:
 - グラデーション背景
-- 濃いテキスト（ブランド色の地に白い文字は基準を満たさない）
+- 白テキスト
 - ホバー時に軽く拡大
 
 **用途**:
@@ -385,7 +406,7 @@
 .buttonPrimary {
   display: inline-block;
   background: var(--color-button-primary);
-  color: var(--color-text-primary);
+  color: var(--color-text-unpainted);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   padding: var(--spacing-3) var(--spacing-6); /* 12px 24px */
@@ -410,7 +431,7 @@
 ```
 
 **特徴**:
-- オレンジの背景に濃い文字（6.23:1。ホバー時の `--color-primary-dark` でも 4.52:1）
+- オレンジの背景に白い文字
 - カラフルシャドウ
 - ホバー時に上方に移動
 - クリック時に元の位置に戻る
@@ -435,7 +456,7 @@
 ```
 
 **特徴**:
-- ターコイズブルー背景に濃い文字（6.53:1）
+- ターコイズブルー背景に白い文字
 - プライマリボタンと同様の挙動
 
 ---
@@ -448,7 +469,7 @@
 .buttonOutline {
   display: inline-block;
   background: transparent;
-  color: var(--color-text-primary);
+  color: var(--color-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   padding: var(--spacing-3) var(--spacing-6);
@@ -461,12 +482,14 @@
 
 .buttonOutline:hover {
   background: var(--color-primary);
+  color: var(--color-text-unpainted);
 }
 ```
 
 **特徴**:
 - 透明背景、カラフルなボーダー
-- ホバー時に背景色が塗られる。文字は濃いまま
+- ホバー時に背景色が塗られる
+- テキスト色が反転
 
 ---
 
@@ -478,7 +501,7 @@
 .buttonText {
   display: inline-block;
   background: transparent;
-  color: var(--color-text-primary);
+  color: var(--color-primary);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
   padding: var(--spacing-2) var(--spacing-4);
@@ -486,17 +509,17 @@
   transition: var(--transition-fast);
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: var(--color-primary);
 }
 
 .buttonText:hover {
+  color: var(--color-primary-dark);
   text-decoration: none;
 }
 ```
 
 **特徴**:
 - 背景なし、ボーダーなし
-- 濃い文字にブランド色の下線（ブランド色の文字は白地で 3:1 に届かない）
+- 下線付き
 - ホバー時に下線が消える
 
 ---
@@ -513,7 +536,7 @@
 .input {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
-  border: 1px solid var(--color-border-input);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
   font-size: var(--font-size-md);
   font-family: var(--font-sans);
@@ -533,7 +556,7 @@
 ```
 
 **特徴**:
-- 枠は `--color-border-input`（`#888`）。入力欄は範囲を示すのが枠だけなので、背景と 3:1 以上にする（WCAG 1.4.11）。`--color-border`（`#ddd`、白で 1.36:1）は使わない
+- 枠は `--color-border`（`#ddd`）の細い線
 - フォーカス時は濃いフォーカスリング（[7. フォーカスリング](#7-フォーカスリング)）
 - プレースホルダーはライトグレー
 
@@ -613,5 +636,5 @@
 
 ---
 
-**最終更新日**: 2026-12-02
+**最終更新日**: 2026-12-04
 **作成者**: Claude Code（フリーザ様）
