@@ -64,7 +64,7 @@ docs/
   - 設定の確認・変更コマンドと緊急時の手順
 
 - **[contact-spam-protection.md](./dev/contact-spam-protection.md)** - お問い合わせフォームのスパム対策
-  - Cloudflare Turnstile の仕組み、API の挙動、環境変数、初期設定の手順
+  - Cloudflare Turnstile の仕組み、API の挙動、環境変数、初期設定の手順、プライバシーポリシーへの記載
   - Vercel WAF のレート制限ルールの設定手順
 
 - **[domain-setup.md](./dev/domain-setup.md)** - カスタムドメイン設定ガイド
@@ -197,4 +197,4 @@ docs/
 
 ---
 
-最終更新日: 2026-12-02
+最終更新日: 2026-12-04

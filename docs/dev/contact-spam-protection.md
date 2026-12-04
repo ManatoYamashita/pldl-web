@@ -60,7 +60,7 @@ Preview とローカルでは設定しない（ウィジェットは出ず、検
 
 ### プライバシーポリシー
 
-Turnstile はボットかどうかを判定するために、ブラウザの情報を Cloudflare に送る。プライバシーポリシー（`app/privacy-policy/page.tsx`）に Cloudflare Turnstile の利用を書き足すかどうかは、法人で判断する。
+Turnstile はボットかどうかを判定するために、ブラウザの情報（IP アドレスなど）を Cloudflare に送る。プライバシーポリシー（`app/privacy-policy/page.tsx`）の第 8 条に、Cloudflare Turnstile を使うことと Cloudflare のプライバシーポリシーへのリンクを書いている。Turnstile をやめるときは、この段落も消す。
 
 ---
 
