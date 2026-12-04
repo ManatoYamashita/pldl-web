@@ -13,6 +13,14 @@
   animation: pageEnter var(--transition-page) both;
 }
 
+/* ページを開いたときの帯（PageTransition）が流れている間は、帯が画面を覆い切ってから本文を出す。
+   帯は流れ終わると DOM から外れるので、リンク移動の本文は待たない */
+@media (prefers-reduced-motion: no-preference) {
+  :global(body:has([data-page-transition])) .wrapper {
+    animation-delay: 850ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wrapper {
     animation: none;

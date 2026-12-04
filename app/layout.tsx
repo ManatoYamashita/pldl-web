@@ -14,6 +14,7 @@ import {
 import Footer from '@/app/_components/Footer';
 import GoogleAnalytics from '@/app/_components/GoogleAnalytics';
 import Header from '@/app/_components/Header';
+import PageTransition from '@/app/_components/PageTransition';
 import { Agentation } from 'agentation';
 import './globals.css';
 import styles from './layout.module.css';
@@ -148,6 +149,7 @@ export default async function RootLayout({ children }: Props) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
+        <PageTransition />
         <Header />
         <main className={styles.main}>{children}</main>
         <Footer />
