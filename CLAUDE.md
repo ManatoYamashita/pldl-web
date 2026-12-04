@@ -248,6 +248,8 @@ PLDLのデザインシステムは `docs/design.md` で管理されています�
 - 新しいコンポーネントやページを作成する際は、上記のデザインシステムを必ず参照すること
 - CSS変数を活用し、固定値の使用を避けること
 - カラーパレット案A（ビビッドポップ）に準拠すること
+- 文字色は見た目を優先している（ブランド色の地は白い文字、オレンジの文字は `--color-primary`、灰色は `#999` / `#bbb`）。WCAG AA のコントラスト比に届かない箇所があるのは承知のうえで、**コントラスト比だけを理由に文字色を濃くしない**。変えるときはユーザーに確認する（詳細: [`docs/design/color-system.md`](./docs/design/color-system.md#51-方針)）
+- ページを開いたとき（初回表示・再読み込み）だけ 4 色の帯（`PageTransition`）を流す。帯は `app/layout.tsx` に置き、`app/template.tsx` には戻さない（戻すとリンク移動のたびに流れる。詳細: [`docs/design/components.md`](./docs/design/components.md#33-ページを開いたときの帯pagetransition)）
 - フォントは `Zen Kaku Gothic New` を使用すること（Google Fonts）
 
 ### お問い合わせフォーム
