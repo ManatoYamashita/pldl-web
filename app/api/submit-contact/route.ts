@@ -39,7 +39,15 @@ const TURNSTILE_ERRORS = {
 } as const;
 
 export async function POST(request: NextRequest) {
-  const formData = await request.formData();
+  // 本文が無い・multipart でないリクエストでは formData() が例外を投げる
+  let formData: FormData;
+  try {
+    formData = await request.formData();
+  } catch {
+    return errorResponse(
+      '送信内容を読み取れませんでした。ページを再読み込みしてからお試しください。',
+    );
+  }
 
   const lastname = formData.get('lastname') as string | null;
   const firstname = formData.get('firstname') as string | null;
