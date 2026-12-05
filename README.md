@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <img src="./public/images/brand/logo.png" alt="NPO法人 Playful Learning Design Lab." width="400" />
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Next.js-16.4-black?logo=next.js" alt="Next.js 16.4" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Node.js-26.x-339933?logo=node.js&logoColor=white" alt="Node.js 26.x" />
