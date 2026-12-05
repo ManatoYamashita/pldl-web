@@ -168,8 +168,8 @@ docs/
 - **[components.md](./design/components.md)** - コンポーネントスタイル詳細
   - ボーダー半径（5段階）
   - シャドウシステム（標準シャドウ、カラフルシャドウ）
-  - トランジション（3段階＋ページの入場）、ページを開いたときの 4 色の帯（PageTransition。リンク移動では流さない）
-  - カードスタイルバリエーション（default, accent, elevated, colored）
+  - トランジション（3段階＋ページの入場）、ページを開いたときの 4 色の帯（PageTransition。リンク移動では流さない）、Mission の下の写真の帯（PhotoBand）
+  - カードスタイルバリエーション（default, accent, elevated, colored）、事業の紹介のセクションと 3 色のパネル（ActivitiesSection / BusinessPanels。トップと /activities で共通）
   - ボタンスタイル（primary, secondary, outline, text。ブランド色の地に白い文字）
   - 入力フィールドスタイル
   - フォーカスリング（色とコントラストの基準）
@@ -184,7 +184,7 @@ docs/
 
 - **[assets-images.md](./design/assets-images.md)** - 画像＆イラストガイドライン
   - 写真スタイルガイドライン（撮影、画像処理、ホバー効果、ヒーロー用の写真の選び方）
-  - イラストスタイルガイドライン（基本スタイル、カラーパレット適用、アイコンの色）
+  - イラストスタイルガイドライン（基本スタイル、カラーパレット適用、アイコンの色、トップページの丘のイラストと VisionSection の波の合わせ方）
   - 推奨リソース（unDraw、Storyset、Phosphor Icons、Heroicons）
   - 画像最適化ガイドライン（Next.js Image、microCMS の入稿形式と URL の変換関数、記事本文の画像の縮小と srcset、圧縮ツール）
   - 実装例（ヒーロー、カード、背景、アイコン）

@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
 import { getReportsList, getCategoryList } from '@/app/_libs/microcms';
-import { REPORTS_LIST_LIMIT, TOP_CATEGORY_NAMES } from '@/app/_constants';
+import { REPORTS_LIST_LIMIT } from '@/app/_constants';
 import type { Category } from '@/app/_libs/microcms';
 import { buildPageMetadata } from '@/app/_libs/metadata';
 import ReportsList from '@/app/_components/ReportsList';
 import ActivityCard from '@/app/_components/ActivityCard';
 import Pagination from '@/app/_components/Pagination';
 import CategoryFilter from '@/app/_components/CategoryFilter';
-import BusinessCard from '@/app/_components/BusinessCard';
+import ActivitiesSection from '@/app/_components/ActivitiesSection';
 import ReportsReveal from '@/app/_components/ReportsReveal';
 import styles from './page.module.css';
-import activitiesStyles from '../../page.module.css';
 
 type Props = {
   params: Promise<{
@@ -74,10 +73,6 @@ export default async function Page(props: Props) {
   ]);
 
   const categories = categoriesData.contents;
-  const topCategories = TOP_CATEGORY_NAMES.map((name) =>
-    categories.find((cat) => cat.name === name),
-  ).filter((cat): cat is Category => cat !== undefined);
-
   const activeCategories = categories.filter((cat) => selectedIds.includes(cat.id));
   const title =
     activeCategories.length > 0
@@ -119,25 +114,11 @@ export default async function Page(props: Props) {
             </ReportsReveal>
           </section>
 
-          {topCategories.length > 0 && (
-            <section className={activitiesStyles.activities}>
-              <div className={activitiesStyles.activitiesContainer}>
-                <h2 className={activitiesStyles.sectionTitle}>事業内容について</h2>
-                <p className={activitiesStyles.activitiesDescription}>
-                  遊びや体験を通じて、子供たちの好奇心と創造力を育む多彩なプログラムを提供しています。
-                </p>
-                <div className={activitiesStyles.activitiesGrid}>
-                  {topCategories.map((category) => (
-                    <BusinessCard
-                      key={category.id}
-                      category={category}
-                      href={`/activities?category=${category.id}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
+          <ActivitiesSection
+            categories={categories}
+            heading={{ en: 'BUSINESS', ja: '事業内容' }}
+            showAllLink={false}
+          />
         </>
       ) : (
         <>

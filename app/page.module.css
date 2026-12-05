@@ -7,10 +7,26 @@
 /* Activity Reports Section */
 .reports {
   position: relative;
-  z-index: 1;
-  padding: var(--spacing-32) 0 var(--spacing-16);
+  /* 丘のイラストを VisionSection の波（z-index: 2）より手前に出し、動く波が木の根元に重ならないようにする */
+  z-index: 3;
+  /* 下の余白は、シートの下に丘の木を見せるため。木の大きさ（.reportsScenery の幅）に合わせて広げる */
+  padding: var(--spacing-32) 0 clamp(var(--spacing-16), 32vw, 640px);
   background: transparent;
-  overflow: visible;
+  /* 丘のイラストは画面より広いので横だけ切る。縦は波に重ねるため切らない */
+  overflow-x: clip;
+}
+
+/* 白いシートの縁が背景に溶けないよう、背景を丘に向かって淡いオレンジの空にする。下端は丘の下端（波の下端）まで伸ばし、波の谷間に元の背景色が残らないようにする */
+.reports::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -81px;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-main),
+    color-mix(in srgb, var(--color-primary) 22%, var(--color-bg-main))
+  );
 }
 
 .reportsInner {
@@ -21,34 +37,16 @@
   min-height: 500px;
 }
 
-.reportsDecoration {
+.reportsScenery {
   position: absolute;
-  bottom: -150px;
-  left: -150px;
-  width: 450px;
-  height: 450px;
-  background: var(--color-primary);
-  opacity: 1;
-  border-radius: 50%;
+  left: 0;
+  /* 丘の下端を VisionSection の波（771px 以上は高さ 80px）の下端にそろえ、丘・波・Vision の背景を一続きの地面に見せる。
+     画像の最下行は半透明なので、4px を後に描かれる Vision のセクションの下へ潜らせて線を隠す */
+  bottom: -84px;
   z-index: 0;
-  animation: floatShape 8s ease-in-out infinite;
-}
-
-.reportsDecoration::before {
-  content: '';
-  position: absolute;
-  bottom: -130px;
-  right: -130px;
-  width: 400px;
-  height: 400px;
-  background: var(--color-primary);
-  opacity: 1;
-  border-radius: 50%;
-  animation: floatShapeAlt 10s ease-in-out infinite;
-}
-
-.reportsDecoration::after {
-  display: none;
+  width: min(115vw, 2400px);
+  height: auto;
+  pointer-events: none;
 }
 
 .reportsVerticalTitle {
@@ -68,6 +66,9 @@
 .reportsSheet {
   position: relative;
   z-index: 1;
+  box-shadow:
+    0 16px 48px rgba(140, 90, 20, 0.14),
+    0 2px 6px rgba(140, 90, 20, 0.06);
   width: auto;
   margin-left: 15%;
   margin-right: calc(-50vw + 50%);
@@ -86,41 +87,6 @@
   display: flex;
   justify-content: center;
   margin-top: var(--spacing-8);
-}
-
-/* Activities Section */
-.activities {
-  padding: var(--spacing-16) 0;
-  background: #fff;
-}
-
-.activitiesContainer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-4);
-}
-
-.activitiesDescription {
-  font-size: var(--font-size-lg);
-  color: var(--color-text-secondary);
-  text-align: center;
-  line-height: var(--line-height-relaxed);
-  margin-bottom: 48px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.activitiesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.activitiesLink {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--spacing-10);
 }
 
 /* Members Section */
@@ -169,22 +135,25 @@
 }
 
 /* Responsive */
-@media (max-width: 920px) {
-  .activitiesGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+/* VisionSection の波の帯は 770px 以下で背景ごと塗られて上端が平らになるため、丘と空をその上端で止める */
+@media (max-width: 770px) {
+  .reports::before {
+    bottom: 0;
+  }
+
+  .reportsScenery {
+    bottom: -1px;
+    width: 160vw;
   }
 }
 
 @media (max-width: 768px) {
-  .activities,
   .members {
     padding: var(--spacing-12) 0;
   }
 
   .reports {
-    padding: var(--spacing-24) 0 var(--spacing-12);
-    overflow: clip;
+    padding: var(--spacing-24) 0 90vw;
   }
 
   .reportsInner {
@@ -196,17 +165,6 @@
     margin-left: 0;
     margin-right: 0;
     border-radius: 24px;
-  }
-
-  .reportsDecoration {
-    left: -200px;
-    bottom: -200px;
-    top: auto;
-  }
-
-  .reportsDecoration::before {
-    right: -180px;
-    bottom: -180px;
   }
 
   .reportsVerticalTitle {
@@ -221,11 +179,6 @@
 
   .sectionTitle {
     font-size: var(--font-size-2xl);
-    margin-bottom: var(--spacing-6);
-  }
-
-  .activitiesDescription {
-    font-size: var(--font-size-md);
     margin-bottom: var(--spacing-6);
   }
 
@@ -251,45 +204,5 @@
   .memberDescription {
     font-size: var(--font-size-md);
     text-align: center;
-  }
-}
-
-@media (max-width: 640px) {
-  .activitiesGrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .activitiesDescription {
-    margin-bottom: 32px;
-  }
-}
-
-/* Keyframes */
-@keyframes floatShape {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(10px, -15px);
-  }
-}
-
-@keyframes floatShapeAlt {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-10px, -12px);
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .reportsDecoration,
-  .reportsDecoration::before {
-    animation: none;
   }
 }
