@@ -3,7 +3,10 @@ import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
 
 type TurnstileApi = {
-  render: (container: HTMLElement, options: { sitekey: string; language?: string }) => string;
+  render: (
+    container: HTMLElement,
+    options: { sitekey: string; language?: string; theme?: 'light' | 'dark' | 'auto' },
+  ) => string;
   reset: (widgetId: string) => void;
   remove: (widgetId: string) => void;
 };
@@ -37,6 +40,8 @@ export default function Turnstile({ siteKey, resetSignal }: Props) {
     const widgetId = window.turnstile.render(containerRef.current, {
       sitekey: siteKey,
       language: 'ja',
+      // 既定の auto は OS のダークモードに合わせて黒くなる。サイトは明るい配色だけなので固定する
+      theme: 'light',
     });
     widgetIdRef.current = widgetId;
     return () => {
