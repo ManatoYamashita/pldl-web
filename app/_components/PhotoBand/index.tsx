@@ -15,7 +15,7 @@ const PHOTOS = [
 export default function PhotoBand() {
   return (
     <div className={styles.band} aria-hidden="true">
-      <div className={styles.tilt}>
+      <div className={styles.skew}>
         <ul className={styles.track}>
           {/* 同じ並びを 2 回置き、半分の距離を動かしてから先頭に戻すと、継ぎ目なく流れ続けて見える */}
           {[...PHOTOS, ...PHOTOS].map((name, i) => (

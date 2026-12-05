@@ -1,19 +1,17 @@
 .band {
-  --band-tilt: -3deg;
+  /* 回転ではなく縦方向に歪ませる。写真の左右の切れ目は垂直のまま、上下の辺だけが右下がりに傾く */
+  --band-skew: 4deg;
 
   position: relative;
   overflow: clip;
-  /* 傾けた帯の両端が上下にはみ出す分の余白 */
-  padding-block: 4vw;
+  /* 歪ませた帯の両端が上下にはみ出す分の余白 */
+  padding-block: 5vw;
   /* 上を Mission のオレンジ、下を次の活動内容のセクションの白にし、境目を帯の傾きにそろえて帯の裏に隠す */
-  background: linear-gradient(calc(180deg + var(--band-tilt)), var(--color-primary) 50%, #fff 50%);
+  background: linear-gradient(calc(180deg + var(--band-skew)), var(--color-primary) 50%, #fff 50%);
 }
 
-/* 傾けると両端が画面の内側に入るので、画面より少し広くする */
-.tilt {
-  width: 110%;
-  margin-left: -5%;
-  rotate: var(--band-tilt);
+.skew {
+  transform: skewY(var(--band-skew));
 }
 
 .track {
@@ -33,14 +31,14 @@
   flex: none;
   width: clamp(180px, 22vw, 320px);
   aspect-ratio: 4 / 3;
-  margin-right: var(--spacing-3);
-  border-radius: var(--border-radius);
+  margin-right: var(--spacing-1);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
 }
 
+/* 帯の歪みを打ち消して写真の中身はまっすぐに見せ、打ち消しで空く角を拡大で埋める */
 .photo {
   object-fit: cover;
+  transform: skewY(calc(-1 * var(--band-skew))) scale(1.1);
 }
 
 @keyframes bandSlide {
