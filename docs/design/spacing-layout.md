@@ -462,7 +462,7 @@
 .formInput {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-input);
   border-radius: var(--border-radius);
   font-size: var(--font-size-md); /* 18px */
 }
@@ -543,5 +543,5 @@
 
 ---
 
-**最終更新日**: 2026-12-04
+**最終更新日**: 2026-12-05
 **作成者**: Claude Code（フリーザ様）
