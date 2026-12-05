@@ -411,6 +411,21 @@
 - CTA（Call To Action）カード
 - 特別なプロモーション
 
+### 4.5 トップの活動内容のパネル（BusinessPanels）
+
+トップの「ACTIVITIES 活動内容」では、事業ごとの 3 色のパネルを隙間なく横に並べ、外側の角だけを `--border-radius-xl` で丸める（920px 以下は縦に積む）。
+
+| 項目 | 値 |
+|------|-----|
+| 実装 | `app/_components/BusinessPanels/`。並びは `TOP_CATEGORY_NAMES` の順 |
+| 色（左から） | `--color-secondary` → `--color-accent-purple` → `--color-primary`。文字は白 |
+| 中身 | 事業のイラスト（`CATEGORY_IMAGE_MAP`）、キャッチコピー、事業名、キーワード、「詳細を見る」（`/activities?category=<id>`） |
+| キャッチコピー・キーワード | `app/_constants/businesses.ts` の `tagline` と `keywords`。キーワードは各事業のリード文・特徴・フローにある言葉から取る |
+| ホバー | イラストが少し浮いて傾く。ボタンが浮いて影が付く（動きを減らす設定では動かさない） |
+
+- 「詳細を見る」は 3 つとも同じ文言なので、読み上げ用に事業名を隠し文字で足している
+- ボタンは `margin-top: auto` でパネルの下端にそろえる
+
 ---
 
 ## 5. ボタンスタイル

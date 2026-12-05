@@ -339,6 +339,7 @@ sharp は HEIC / HEIF を読めないため、microCMS の画像 URL はその�
 - `VisionSection` / `MissionSection` - トップページのビジョン・ミッションセクション
 - `PhotoBand` - MissionSection の下の、写真が流れる斜めの帯
 - `BusinessCard` - 事業カードコンポーネント
+- `BusinessPanels` - トップの活動内容の、事業ごとの 3 色のパネル
 - `MemberCarousel` - メンバーカルーセル
 - `ScrollReveal` - スクロールアニメーション
 
