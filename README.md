@@ -6,7 +6,7 @@
 
 <p align="center">
   NPO法人 Playful Learning Design Lab. の公式コーポレートサイト<br />
-  「想像する学から、ワクワクする学びへ」
+  「創造する学びから、ワクワクする学びへ」
 </p>
 
 <p align="center">
