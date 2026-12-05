@@ -89,41 +89,6 @@
   margin-top: var(--spacing-8);
 }
 
-/* Activities Section */
-.activities {
-  padding: var(--spacing-16) 0;
-  background: #fff;
-}
-
-.activitiesContainer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-4);
-}
-
-.activitiesDescription {
-  font-size: var(--font-size-lg);
-  color: var(--color-text-secondary);
-  text-align: center;
-  line-height: var(--line-height-relaxed);
-  margin-bottom: 48px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.activitiesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.activitiesLink {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--spacing-10);
-}
-
 /* Members Section */
 .members {
   padding: var(--spacing-16) 0;
@@ -270,13 +235,6 @@
 }
 
 /* Responsive */
-@media (max-width: 920px) {
-  .activitiesGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-}
-
 /* VisionSection の波の帯は 770px 以下で背景ごと塗られて上端が平らになるため、丘と空をその上端で止める */
 @media (max-width: 770px) {
   .reports::before {
@@ -290,7 +248,6 @@
 }
 
 @media (max-width: 768px) {
-  .activities,
   .members,
   .sns {
     padding: var(--spacing-12) 0;
@@ -323,11 +280,6 @@
 
   .sectionTitle {
     font-size: var(--font-size-2xl);
-    margin-bottom: var(--spacing-6);
-  }
-
-  .activitiesDescription {
-    font-size: var(--font-size-md);
     margin-bottom: var(--spacing-6);
   }
 
@@ -379,16 +331,5 @@
   .snsCardIcon {
     width: 44px;
     height: 44px;
-  }
-}
-
-@media (max-width: 640px) {
-  .activitiesGrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .activitiesDescription {
-    margin-bottom: 32px;
   }
 }

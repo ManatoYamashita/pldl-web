@@ -219,7 +219,7 @@
 | 止める | ホバー中は一時停止。動きを減らす設定では動かさない |
 
 - 写真の間隔は `gap` ではなく各写真の `margin-right` で取る。`gap` だと 2 回分の並びの半分の位置がずれ、先頭に戻るときに跳ぶ
-- 背景の下半分の白は、次の活動内容のセクション（`.activities`）の背景に合わせている。そちらの背景を変えたら帯の背景も直す
+- 背景の下半分の白は、次の事業の紹介のセクション（`ActivitiesSection` の `.section`）の背景に合わせている。そちらの背景を変えたら帯の背景も直す
 
 ---
 
@@ -410,6 +410,21 @@
 - ヒーローセクション
 - CTA（Call To Action）カード
 - 特別なプロモーション
+
+### 4.5 事業の紹介のセクション（ActivitiesSection / BusinessPanels）
+
+事業の紹介は `app/_components/ActivitiesSection/` で共通化し、トップ（「ACTIVITIES 活動内容」）・`/activities`・`/activities/p/[current]`（「BUSINESS 事業内容」）で使う。左に英字と日本語の見出しと説明文、右に「すべての活動を見る」（`/activities` 自身では出さない）、その下に事業ごとの 3 色のパネル（`BusinessPanels`）を隙間なく横に並べ、外側の角だけを `--border-radius-xl` で丸める（920px 以下は縦に積む）。表示時のアニメーションは `ActivitiesReveal`。
+
+| 項目 | 値 |
+|------|-----|
+| 実装 | パネルは `app/_components/BusinessPanels/`。並びは `TOP_CATEGORY_NAMES` の順（`ActivitiesSection` がカテゴリ一覧から選ぶ） |
+| 色（左から） | `--color-secondary` → `--color-accent-purple` → `--color-primary`。文字は白 |
+| 中身 | 事業のイラスト（`CATEGORY_IMAGE_MAP`）、キャッチコピー、事業名、キーワード、「詳細を見る」（`/activities?category=<id>`） |
+| キャッチコピー・キーワード | `app/_constants/businesses.ts` の `tagline` と `keywords`。キーワードは各事業のリード文・特徴・フローにある言葉から取る |
+| ホバー | イラストが少し浮いて傾く。ボタンが浮いて影が付く（動きを減らす設定では動かさない） |
+
+- 「詳細を見る」は 3 つとも同じ文言なので、読み上げ用に事業名を隠し文字で足している
+- ボタンは `margin-top: auto` でパネルの下端にそろえる
 
 ---
 

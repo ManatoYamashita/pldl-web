@@ -60,6 +60,8 @@ export type BusinessDetail = {
   subEn?: string;
   /** キャッチコピー（見出し） */
   tagline: string;
+  /** トップの活動内容のパネルに並べる短い言葉。リード文・特徴・フローにある言葉から取る */
+  keywords: string[];
   /** リード文（段落単位で配列に格納） */
   lead: string[];
   /** リード画像（あれば画像＋テキストの2カラムでヘッダーを描画） */
@@ -80,6 +82,7 @@ export const BUSINESS_DETAILS: Record<string, BusinessDetail> = {
     name: '放課後こどもラボ事業',
     subEn: 'Creative Learning ↔ Playful Learning',
     tagline: '創造する学びから、ワクワクする学びへ',
+    keywords: ['平日の遊び', 'プロジェクト活動', 'リーダー制', '異年齢', '映画制作', 'キャンプ'],
     lead: [
       '放課後こどもラボの活動は「創造的な学び」を軸に設計されています。プロジェクト活動や制作などの創造的な学びを通じて、学ぶことに夢中になったり、好奇心が生まれたり、ワクワクする学びへとつなげていきます。',
     ],
@@ -141,6 +144,14 @@ export const BUSINESS_DETAILS: Record<string, BusinessDetail> = {
     name: '出張ワークショップ事業',
     subEn: 'Original Workshop',
     tagline: '好奇心と創造力を育む、オリジナルワークショップ',
+    keywords: [
+      'オリジナル企画',
+      'ヒアリング',
+      'テーマ・対象者',
+      '道具の準備',
+      '当日の進行',
+      '夢中になれる',
+    ],
     lead: [
       'PLDLでは、ご要望に合わせてオリジナルのワークショップを企画します。「ワクワクすること・創造的なこと」を大切に、夢中になれるワークショップをみなさんにお届けします。',
     ],
@@ -181,6 +192,7 @@ export const BUSINESS_DETAILS: Record<string, BusinessDetail> = {
     name: '空間設計事業',
     subEn: 'Learning Environment Design',
     tagline: '学びをたすける、学習環境デザイン',
+    keywords: ['小学校〜大学', '図書館', '地域の拠点', 'インテリア', '家具デザイン', '空間づくり'],
     lead: [
       'PLDLでは、小学校から大学までの教育機関から、図書館・地域の拠点などの公共施設まで、様々な学習環境をデザインします。',
       'またこどもたちと場をつくる、こども主体の空間ワークショップも実施しています。',

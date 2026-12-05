@@ -2,17 +2,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Instagram, ExternalLink } from 'lucide-react';
 import { getReportsList, getCategoryList } from '@/app/_libs/microcms';
-import { TOP_REPORTS_LIMIT, TOP_CATEGORY_NAMES, INSTAGRAM_URL } from '@/app/_constants';
-import type { Category } from '@/app/_libs/microcms';
+import { TOP_REPORTS_LIMIT, INSTAGRAM_URL } from '@/app/_constants';
 import Hero from '@/app/_components/Hero';
 import ReportsList from '@/app/_components/ReportsList';
 import VisionSection from '@/app/_components/VisionSection';
 import MissionSection from '@/app/_components/MissionSection';
-import BusinessCard from '@/app/_components/BusinessCard';
 import ButtonLink from '@/app/_components/ButtonLink';
 import Sheet from '@/app/_components/Sheet';
 import ScrollReveal from '@/app/_components/ScrollReveal';
-import ActivitiesReveal from '@/app/_components/ActivitiesReveal';
+import ActivitiesSection from '@/app/_components/ActivitiesSection';
 import TopReportsReveal from '@/app/_components/TopReportsReveal';
 import styles from './page.module.css';
 
@@ -23,10 +21,6 @@ export default async function Page() {
   ]);
 
   const categories = categoriesData.contents;
-
-  const topCategories = TOP_CATEGORY_NAMES.map((name) =>
-    categories.find((cat) => cat.name === name),
-  ).filter((cat): cat is Category => cat !== undefined);
 
   const latestReportData = reportsData.contents[0];
   const latestReport = latestReportData
@@ -88,33 +82,7 @@ export default async function Page() {
       <MissionSection />
 
       {/* Activities Section */}
-      {topCategories.length > 0 ? (
-        <ActivitiesReveal>
-          <section className={styles.activities}>
-            <div className={styles.activitiesContainer}>
-              <h2 className={styles.sectionTitle} data-activities-title>
-                活動内容について
-              </h2>
-              <p className={styles.activitiesDescription} data-activities-description>
-                遊びや体験を通じて、子供たちの好奇心と創造力を育む多彩なプログラムを提供しています。
-              </p>
-              <div className={styles.activitiesGrid}>
-                {topCategories.map((category) => (
-                  <div key={category.id} data-activities-card>
-                    <BusinessCard
-                      category={category}
-                      href={`/activities?category=${category.id}`}
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className={styles.activitiesLink} data-activities-cta>
-                <ButtonLink href="/activities">すべての活動を見る</ButtonLink>
-              </div>
-            </div>
-          </section>
-        </ActivitiesReveal>
-      ) : null}
+      <ActivitiesSection categories={categories} />
 
       {/* SNS Section */}
       <ScrollReveal>
