@@ -1,7 +1,5 @@
-import Link from 'next/link';
-import { Instagram, ExternalLink } from 'lucide-react';
 import { getReportsList, getCategoryList } from '@/app/_libs/microcms';
-import { TOP_REPORTS_LIMIT, TOP_CATEGORY_NAMES, INSTAGRAM_URL } from '@/app/_constants';
+import { TOP_REPORTS_LIMIT, TOP_CATEGORY_NAMES } from '@/app/_constants';
 import type { Category } from '@/app/_libs/microcms';
 import Hero from '@/app/_components/Hero';
 import ReportsList from '@/app/_components/ReportsList';
@@ -10,9 +8,9 @@ import MissionSection from '@/app/_components/MissionSection';
 import BusinessCard from '@/app/_components/BusinessCard';
 import ButtonLink from '@/app/_components/ButtonLink';
 import Sheet from '@/app/_components/Sheet';
-import ScrollReveal from '@/app/_components/ScrollReveal';
 import ActivitiesReveal from '@/app/_components/ActivitiesReveal';
 import TopReportsReveal from '@/app/_components/TopReportsReveal';
+import SnsSection from '@/app/_components/SnsSection';
 import styles from './page.module.css';
 
 export default async function Page() {
@@ -109,33 +107,7 @@ export default async function Page() {
       ) : null}
 
       {/* SNS Section */}
-      <ScrollReveal>
-        <section className={styles.sns}>
-          <div className={styles.snsContainer}>
-            <h2 className={styles.sectionTitle}>SNS</h2>
-            <p className={styles.snsDescription}>
-              最新の活動情報をInstagramで発信しています。
-              <br />
-              ぜひフォローしてください。
-            </p>
-            <div className={styles.snsCards}>
-              <Link
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.snsCard} ${styles.snsCardInstagram}`}
-                aria-label="Instagramを開く"
-              >
-                <span className={styles.snsCardIcon}>
-                  <Instagram size={28} aria-hidden />
-                </span>
-                <span className={styles.snsCardLabel}>Instagram</span>
-                <ExternalLink size={16} className={styles.snsCardArrow} aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </section>
-      </ScrollReveal>
+      <SnsSection />
     </>
   );
 }

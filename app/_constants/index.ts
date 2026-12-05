@@ -12,7 +12,8 @@ export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
 // 運用している SNS は Instagram だけ。トップの SNS 欄・フッター・構造化データの sameAs で共有する
-export const INSTAGRAM_URL = 'https://www.instagram.com/playful_learning_design_lab/';
+export const INSTAGRAM_ACCOUNT = 'playful_learning_design_lab';
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_ACCOUNT}/`;
 
 // microCMS の categories の「活動レポート」の ID。フッターのリンク（/activities?category=）と Instagram からの取り込みで使う
 export const REPORTS_CATEGORY_ID = 'reports';
