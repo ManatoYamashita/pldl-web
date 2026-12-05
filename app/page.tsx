@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Instagram, ExternalLink } from 'lucide-react';
 import { getReportsList, getCategoryList } from '@/app/_libs/microcms';
@@ -58,8 +59,15 @@ export default async function Page() {
       {/* Activity Reports Section */}
       <TopReportsReveal>
         <section className={styles.reports}>
+          <Image
+            src="/images/assets/tree-hill.webp"
+            alt=""
+            width={1915}
+            height={1237}
+            className={styles.reportsScenery}
+            sizes="(max-width: 770px) 160vw, 115vw"
+          />
           <div className={styles.reportsInner}>
-            <div className={styles.reportsDecoration} aria-hidden="true" />
             <h2 className={styles.reportsVerticalTitle} data-tr-title>
               活動レポート
             </h2>
