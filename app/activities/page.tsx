@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { getReportsList, getCategoryList } from '@/app/_libs/microcms';
-import { REPORTS_LIST_LIMIT, TOP_CATEGORY_NAMES } from '@/app/_constants';
-import type { Category } from '@/app/_libs/microcms';
+import { REPORTS_LIST_LIMIT } from '@/app/_constants';
 import Hero from '@/app/_components/Hero';
 import Sheet from '@/app/_components/Sheet';
 import ReportsList from '@/app/_components/ReportsList';
 import Pagination from '@/app/_components/Pagination';
-import BusinessCard from '@/app/_components/BusinessCard';
+import ActivitiesSection from '@/app/_components/ActivitiesSection';
 import BusinessIntro from '@/app/_components/BusinessIntro';
 import CategoryFilter from '@/app/_components/CategoryFilter';
 import ReportsReveal from '@/app/_components/ReportsReveal';
@@ -80,10 +79,6 @@ export default async function Page({ searchParams }: Props) {
   ]);
 
   const categories = categoriesData.contents;
-  const topCategories = TOP_CATEGORY_NAMES.map((name) =>
-    categories.find((cat) => cat.name === name),
-  ).filter((cat): cat is Category => cat !== undefined);
-
   const activeCategories = categories.filter((cat) => selectedIds.includes(cat.id));
   const title =
     activeCategories.length > 0
@@ -128,25 +123,11 @@ export default async function Page({ searchParams }: Props) {
         </ReportsReveal>
       </Sheet>
 
-      {topCategories.length > 0 && (
-        <section className={styles.activities}>
-          <div className={styles.activitiesContainer}>
-            <h2 className={styles.sectionTitle}>事業内容について</h2>
-            <p className={styles.activitiesDescription}>
-              遊びや体験を通じて、子供たちの好奇心と創造力を育む多彩なプログラムを提供しています。
-            </p>
-            <div className={styles.activitiesGrid}>
-              {topCategories.map((category) => (
-                <BusinessCard
-                  key={category.id}
-                  category={category}
-                  href={`/activities?category=${category.id}`}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <ActivitiesSection
+        categories={categories}
+        heading={{ en: 'BUSINESS', ja: '事業内容' }}
+        showAllLink={false}
+      />
     </>
   );
 }

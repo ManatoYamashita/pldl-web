@@ -62,7 +62,7 @@
 
 .keywords {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-2);
   margin-top: var(--spacing-4);
   margin-bottom: var(--spacing-6);
@@ -80,6 +80,9 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.4;
   text-align: center;
+  /* 言葉の切れ目で折り返し、それでも収まらない長い言葉だけを途中で折る */
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
 }
 
 /* 文字数の違うパネルでもボタンの位置をそろえる */
