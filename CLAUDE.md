@@ -274,7 +274,7 @@ PLDLのデザインシステムは `docs/design.md` で管理されています�
 - 添付のファイル名は 100 文字以内で、制御文字と `/` `\` を含まないこと
 - Cloudflare Turnstile のトークンを検証する（`app/_libs/turnstile.ts`）。`TURNSTILE_SECRET_KEY` が未設定なら飛ばす。Cloudflare に届かないときは 503 を返し、メールを送らない
 
-スパム対策は Turnstile（コード）と Vercel WAF のレート制限（管理画面で設定）の 2 つ。詳細: [`docs/dev/contact-spam-protection.md`](./docs/dev/contact-spam-protection.md)
+スパム対策は Turnstile（コード）と Vercel WAF のレート制限（ファイアウォールのルール。IP ごとに 60 秒 5 回で、超えると 429）の 2 つ。フォームは 429 を受けると 1 分ほど待つよう表示する。本文を読めないリクエスト（本文が無い・multipart でない）には API が 400 を返す。詳細: [`docs/dev/contact-spam-protection.md`](./docs/dev/contact-spam-protection.md)
 
 上限と選択肢は `app/_constants/contact.ts` にまとめ、フォームと API で共有している。添付の上限 4MB は、Vercel Functions のリクエストボディ上限（4.5MB）に他の項目の分の余裕を残した値。これを超えるリクエストは API に届く前に Vercel が弾く。
 
