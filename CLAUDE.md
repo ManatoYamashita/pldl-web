@@ -338,8 +338,8 @@ sharp は HEIC / HEIF を読めないため、microCMS の画像 URL はその�
 - `ArticleNavigation` / `RelatedReports` - 記事ナビゲーション・関連記事
 - `VisionSection` / `MissionSection` - トップページのビジョン・ミッションセクション
 - `PhotoBand` - MissionSection の下の、写真が流れる斜めの帯
-- `BusinessCard` - 事業カードコンポーネント
-- `BusinessPanels` - トップの活動内容の、事業ごとの 3 色のパネル
+- `ActivitiesSection` - 事業の紹介のセクション（見出し・3 色のパネル）。トップ・`/activities`・`/activities/p/[current]` で共通
+- `BusinessPanels` - `ActivitiesSection` の中の、事業ごとの 3 色のパネル
 - `MemberCarousel` - メンバーカルーセル
 - `ScrollReveal` - スクロールアニメーション
 

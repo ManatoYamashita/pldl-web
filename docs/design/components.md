@@ -411,13 +411,13 @@
 - CTA（Call To Action）カード
 - 特別なプロモーション
 
-### 4.5 トップの活動内容のパネル（BusinessPanels）
+### 4.5 事業の紹介のセクション（ActivitiesSection / BusinessPanels）
 
-トップの「ACTIVITIES 活動内容」では、事業ごとの 3 色のパネルを隙間なく横に並べ、外側の角だけを `--border-radius-xl` で丸める（920px 以下は縦に積む）。
+事業の紹介は `app/_components/ActivitiesSection/` で共通化し、トップ（「ACTIVITIES 活動内容」）・`/activities`・`/activities/p/[current]`（「BUSINESS 事業内容」）で使う。左に英字と日本語の見出しと説明文、右に「すべての活動を見る」（`/activities` 自身では出さない）、その下に事業ごとの 3 色のパネル（`BusinessPanels`）を隙間なく横に並べ、外側の角だけを `--border-radius-xl` で丸める（920px 以下は縦に積む）。表示時のアニメーションは `ActivitiesReveal`。
 
 | 項目 | 値 |
 |------|-----|
-| 実装 | `app/_components/BusinessPanels/`。並びは `TOP_CATEGORY_NAMES` の順 |
+| 実装 | パネルは `app/_components/BusinessPanels/`。並びは `TOP_CATEGORY_NAMES` の順（`ActivitiesSection` がカテゴリ一覧から選ぶ） |
 | 色（左から） | `--color-secondary` → `--color-accent-purple` → `--color-primary`。文字は白 |
 | 中身 | 事業のイラスト（`CATEGORY_IMAGE_MAP`）、キャッチコピー、事業名、キーワード、「詳細を見る」（`/activities?category=<id>`） |
 | キャッチコピー・キーワード | `app/_constants/businesses.ts` の `tagline` と `keywords`。キーワードは各事業のリード文・特徴・フローにある言葉から取る |
