@@ -168,7 +168,7 @@ docs/
 - **[components.md](./design/components.md)** - コンポーネントスタイル詳細
   - ボーダー半径（5段階）
   - シャドウシステム（標準シャドウ、カラフルシャドウ）
-  - トランジション（3段階＋ページの入場）、ページを開いたときの 4 色の帯（PageTransition。リンク移動では流さない）
+  - トランジション（3段階＋ページの入場）、ページを開いたときの 4 色の帯（PageTransition。リンク移動では流さない）、Mission の下の写真の帯（PhotoBand）
   - カードスタイルバリエーション（default, accent, elevated, colored）
   - ボタンスタイル（primary, secondary, outline, text。ブランド色の地に白い文字）
   - 入力フィールドスタイル
