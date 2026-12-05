@@ -94,7 +94,7 @@
 | 2XL | `--font-size-2xl` | 28px | 下層ページのセクション見出し | 記事本文の `<h2>`、仲間募集・支援ページの `sectionHeading`、エラーページの見出し |
 | 3XL | `--font-size-3xl` | 32px | 大見出し、トップのセクション見出し | 記事本文の `<h1>`、トップと活動レポートの `sectionTitle`、フッターの CTA の見出し |
 | 4XL | `--font-size-4xl` | 40px | バナーのページ見出し | ヒーロー（banner）の見出し、活動レポート一覧（2 ページ目以降）の見出し |
-| 5XL | `--font-size-5xl` | 48px | ヒーロー見出し、記事タイトル | ヒーロー（withBlob・グラデーション）の見出し、記事のタイトル、Vision / Mission の英字見出し |
+| 5XL | `--font-size-5xl` | 48px | ヒーロー見出し、記事タイトル | ヒーロー（withBlob・グラデーション）の見出し、記事のタイトル、Vision / Mission / SNS（Follow us!）の英字見出し |
 
 ---
 
