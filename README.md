@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/Next.js-16.4-black?logo=next.js" alt="Next.js 16.4" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Node.js-26.x-339933?logo=node.js&logoColor=white" alt="Node.js 26.x" />
-  <img src="https://img.shields.io/badge/pnpm-9.x-f69220?logo=pnpm&logoColor=white" alt="pnpm" />
+  <img src="https://img.shields.io/badge/pnpm-12.x-f69220?logo=pnpm&logoColor=white" alt="pnpm 12.x" />
   <img src="https://img.shields.io/badge/microCMS-API-2B2D42?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDJMNCAxNGg4bC0yIDhMOCA2SDR6Ii8+PC9zdmc+" alt="microCMS" />
 </p>
 
