@@ -536,7 +536,7 @@
 .input {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-input);
   border-radius: var(--border-radius);
   font-size: var(--font-size-md);
   font-family: var(--font-sans);
@@ -556,7 +556,7 @@
 ```
 
 **特徴**:
-- 枠は `--color-border`（`#ddd`）の細い線
+- 枠は `--color-border-input`（`#888`）。入力欄は範囲を示すのが枠だけなので、背景と 3:1 以上にする（WCAG 1.4.11）。区切り線用の `--color-border`（`#ddd`、白で 1.36:1）は使わない
 - フォーカス時は濃いフォーカスリング（[7. フォーカスリング](#7-フォーカスリング)）
 - プレースホルダーはライトグレー
 
@@ -636,5 +636,5 @@
 
 ---
 
-**最終更新日**: 2026-12-04
+**最終更新日**: 2026-12-05
 **作成者**: Claude Code（フリーザ様）
