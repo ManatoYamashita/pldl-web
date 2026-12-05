@@ -4,12 +4,13 @@ import { INSTAGRAM_ACCOUNT, INSTAGRAM_URL } from '@/app/_constants';
 import SnsReveal from '../SnsReveal';
 import styles from './index.module.css';
 
+// トップの PhotoBand・Vision・Mission・ヒーローと重ならない写真を選んでいる
 const PHOTOS = [
   '/photos/kids-wood-sawing-outdoor.webp',
-  '/photos/children-stream-exploration.webp',
-  '/photos/kids-craft-activity-table.webp',
-  '/photos/group-photo-cardboard-craft.webp',
   '/photos/kids-mountain-road-scenery.webp',
+  '/photos/kids-reading-together.webp',
+  '/photos/child-cardboard-bottle-craft.webp',
+  '/photos/kids-writing-outdoor-shop.webp',
   '/photos/kids-illustrated-cards-floor.webp',
 ] as const;
 
