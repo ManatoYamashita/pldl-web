@@ -8,7 +8,7 @@ import Hero from '@/app/_components/Hero';
 import ReportsList from '@/app/_components/ReportsList';
 import VisionSection from '@/app/_components/VisionSection';
 import MissionSection from '@/app/_components/MissionSection';
-import BusinessCard from '@/app/_components/BusinessCard';
+import BusinessPanels from '@/app/_components/BusinessPanels';
 import ButtonLink from '@/app/_components/ButtonLink';
 import Sheet from '@/app/_components/Sheet';
 import ScrollReveal from '@/app/_components/ScrollReveal';
@@ -92,25 +92,25 @@ export default async function Page() {
         <ActivitiesReveal>
           <section className={styles.activities}>
             <div className={styles.activitiesContainer}>
-              <h2 className={styles.sectionTitle} data-activities-title>
-                活動内容について
-              </h2>
-              <p className={styles.activitiesDescription} data-activities-description>
-                遊びや体験を通じて、子供たちの好奇心と創造力を育む多彩なプログラムを提供しています。
-              </p>
-              <div className={styles.activitiesGrid}>
-                {topCategories.map((category) => (
-                  <div key={category.id} data-activities-card>
-                    <BusinessCard
-                      category={category}
-                      href={`/activities?category=${category.id}`}
-                    />
-                  </div>
-                ))}
+              <div className={styles.activitiesHeader}>
+                <div>
+                  <h2 className={styles.activitiesTitle} data-activities-title>
+                    <span className={styles.activitiesTitleEn} lang="en">
+                      ACTIVITIES
+                    </span>
+                    <span className={styles.activitiesTitleJa}>活動内容</span>
+                  </h2>
+                  <p className={styles.activitiesDescription} data-activities-description>
+                    遊びや体験を通じて、子供たちの好奇心と創造力を育む多彩なプログラムを提供しています。
+                  </p>
+                </div>
+                <div className={styles.activitiesLink} data-activities-cta>
+                  <ButtonLink href="/activities" variant="dark">
+                    すべての活動を見る
+                  </ButtonLink>
+                </div>
               </div>
-              <div className={styles.activitiesLink} data-activities-cta>
-                <ButtonLink href="/activities">すべての活動を見る</ButtonLink>
-              </div>
+              <BusinessPanels categories={topCategories} />
             </div>
           </section>
         </ActivitiesReveal>

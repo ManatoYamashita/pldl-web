@@ -1,0 +1,146 @@
+/* 3 色のパネルを隙間なく並べ、外側の角だけを丸める */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-8) var(--spacing-6) var(--spacing-6);
+  color: var(--color-text-unpainted);
+}
+
+.secondary {
+  background: var(--color-secondary);
+}
+
+.purple {
+  background: var(--color-accent-purple);
+}
+
+.primary {
+  background: var(--color-primary);
+}
+
+.imageWrap {
+  width: min(100%, 260px);
+  margin: 0 auto var(--spacing-6);
+  aspect-ratio: 1 / 1;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.18));
+  transition: transform var(--transition-base);
+}
+
+.panel:hover .image {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.tagline {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.6;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+.title {
+  margin-top: var(--spacing-1);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
+}
+
+.keywords {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+  list-style: none;
+}
+
+.keyword {
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: var(--spacing-1) var(--spacing-2);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 文字数の違うパネルでもボタンの位置をそろえる */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  margin-top: auto;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--border-radius-full);
+  background: #fff;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 920px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .imageWrap {
+    width: min(100%, 200px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .link {
+    transition: none;
+  }
+
+  .panel:hover .image,
+  .link:hover {
+    transform: none;
+  }
+}

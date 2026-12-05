@@ -101,27 +101,45 @@
   padding: 0 var(--spacing-4);
 }
 
-.activitiesDescription {
-  font-size: var(--font-size-lg);
-  color: var(--color-text-secondary);
-  text-align: center;
-  line-height: var(--line-height-relaxed);
-  margin-bottom: 48px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+.activitiesHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-8);
 }
 
-.activitiesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+.activitiesTitle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-4);
+}
+
+.activitiesTitleEn {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-dark);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.activitiesTitleJa {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.activitiesDescription {
+  margin-top: var(--spacing-2);
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
 }
 
 .activitiesLink {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--spacing-10);
+  flex-shrink: 0;
 }
 
 /* Members Section */
@@ -270,13 +288,6 @@
 }
 
 /* Responsive */
-@media (max-width: 920px) {
-  .activitiesGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-}
-
 /* VisionSection の波の帯は 770px 以下で背景ごと塗られて上端が平らになるため、丘と空をその上端で止める */
 @media (max-width: 770px) {
   .reports::before {
@@ -326,9 +337,13 @@
     margin-bottom: var(--spacing-6);
   }
 
-  .activitiesDescription {
-    font-size: var(--font-size-md);
-    margin-bottom: var(--spacing-6);
+  .activitiesHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .activitiesTitleEn {
+    font-size: var(--font-size-3xl);
   }
 
   .memberItem,
@@ -379,16 +394,5 @@
   .snsCardIcon {
     width: 44px;
     height: 44px;
-  }
-}
-
-@media (max-width: 640px) {
-  .activitiesGrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .activitiesDescription {
-    margin-bottom: 32px;
   }
 }
