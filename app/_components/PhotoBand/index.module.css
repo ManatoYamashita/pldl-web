@@ -31,7 +31,7 @@
   flex: none;
   width: clamp(180px, 22vw, 320px);
   aspect-ratio: 4 / 3;
-  margin-right: var(--spacing-1);
+  margin-right: var(--spacing-3);
   overflow: hidden;
 }
 
