@@ -79,7 +79,7 @@ export const BUSINESS_DETAILS: Record<string, BusinessDetail> = {
   放課後こどもラボ事業: {
     name: '放課後こどもラボ事業',
     subEn: 'Creative Learning ↔ Playful Learning',
-    tagline: '創造的な学びから、ワクワクする学びへ',
+    tagline: '創造する学びから、ワクワクする学びへ',
     lead: [
       '放課後こどもラボの活動は「創造的な学び」を軸に設計されています。プロジェクト活動や制作などの創造的な学びを通じて、学ぶことに夢中になったり、好奇心が生まれたり、ワクワクする学びへとつなげていきます。',
     ],
