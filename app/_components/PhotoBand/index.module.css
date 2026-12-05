@@ -1,0 +1,59 @@
+.band {
+  --band-tilt: -3deg;
+
+  position: relative;
+  overflow: clip;
+  /* 傾けた帯の両端が上下にはみ出す分の余白 */
+  padding-block: 4vw;
+  /* 上を Mission のオレンジ、下を次の活動内容のセクションの白にし、境目を帯の傾きにそろえて帯の裏に隠す */
+  background: linear-gradient(calc(180deg + var(--band-tilt)), var(--color-primary) 50%, #fff 50%);
+}
+
+/* 傾けると両端が画面の内側に入るので、画面より少し広くする */
+.tilt {
+  width: 110%;
+  margin-left: -5%;
+  rotate: var(--band-tilt);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  list-style: none;
+  animation: bandSlide 48s linear infinite;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+/* 隙間を gap にすると 2 回分の並びの半分の位置がずれ、先頭に戻るときに跳ぶ */
+.item {
+  position: relative;
+  flex: none;
+  width: clamp(180px, 22vw, 320px);
+  aspect-ratio: 4 / 3;
+  margin-right: var(--spacing-3);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+@keyframes bandSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
