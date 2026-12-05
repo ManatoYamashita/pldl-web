@@ -5,7 +5,7 @@
 | 対策 | 仕組み | 設定場所 |
 |---|---|---|
 | ボット対策 | Cloudflare Turnstile。フォームにウィジェットを置き、API でトークンを検証する | コード + Cloudflare + Vercel の環境変数 |
-| レート制限 | 同じ IP からの送信回数を Vercel の WAF で制限する | Vercel の管理画面（コードは無い） |
+| レート制限 | 同じ IP からの送信回数を Vercel の WAF で制限する | Vercel のファイアウォール（コードは無い） |
 
 入力内容の検証（文字数・添付ファイルの形式など）は [email-setup.md](./email-setup.md) と CLAUDE.md の「お問い合わせフォーム」を参照。
 
@@ -75,24 +75,55 @@ Turnstile はボットかどうかを判定するために、ブラウザの情�
 
 ## Vercel WAF のレート制限
 
-コードは無く、Vercel の管理画面でルールを作る。
+コードは無く、Vercel の `pldl` プロジェクトのファイアウォールにルールを置いている（ルール名「お問い合わせ API のレート制限」）。ルールは公開した時点で効き、再デプロイは要らない。
 
-### 設定するルール（目安）
+### ルール
 
 | 項目 | 値 |
 |---|---|
-| 条件 | リクエストのパスが `/api/submit-contact` と一致し、メソッドが `POST` |
-| 動作 | レート制限（Rate Limit） |
+| 条件 | パスが `/api/submit-contact` と一致し、かつメソッドが `POST` |
+| 動作 | レート制限（`rate_limit`） |
 | 数える単位 | IP アドレス |
 | 上限 | 60 秒に 5 回（固定ウィンドウ） |
-| 超えたとき | 拒否（429） |
+| 超えたとき | 429（本文は JSON ではなく `Too Many Requests` という文字列）。ウィンドウが切り替われば解ける |
 
-上限は、正しく使う人が送り直しても届かない程度にしている。フォームは 429 を受けると「送信に失敗しました。もう一度お試しください。」と表示する。
+上限は、正しく使う人が送り直しても届かない程度にしている。フォームは 429 を受けると、1 分ほど待ってから送り直すよう表示する（`app/_components/ContactForm/index.tsx`）。
 
-### 手順（管理者の作業）
+Pro プランでは、ルールの条件に当てはまるリクエストの数に応じて課金される（料金はリクエスト元の地域で決まる）。条件をこの API の POST に絞っているので、ほぼかからない。
 
-1. Vercel の `pldl` プロジェクトで「Firewall」を開き、カスタムルールを追加する
-2. 上の表のとおりに条件・動作・上限を入れて保存し、公開する
-3. 本番で `/api/submit-contact` に短い間に何度も POST し、上限を超えると 429 が返ることを確かめる（中身は空でよい。入力の検証で 400 になる前に 429 になる）
+### 確認・変更（Vercel CLI）
 
-利用中のプランでレート制限のルールが使えるかと、設定画面の項目名は、Vercel の公式ドキュメント（Vercel WAF の Rate Limiting）で確かめる。
+`vercel firewall` は新しい CLI にしか無い。手元の CLI が古ければ `npx vercel@latest` で実行する。
+
+```bash
+# 設定の確認
+npx vercel@latest firewall status --scope yamashitamanato
+npx vercel@latest firewall rules list --scope yamashitamanato --json
+
+# 変更は下書きになり、publish で本番に反映される（publish は人の承認が要る）
+npx vercel@latest firewall diff --scope yamashitamanato
+npx vercel@latest firewall publish --scope yamashitamanato
+```
+
+ルールを作り直すときのコマンド:
+
+```bash
+npx vercel@latest firewall rules add "お問い合わせ API のレート制限" \
+  --condition '{"type":"path","op":"eq","value":"/api/submit-contact"}' \
+  --condition '{"type":"method","op":"eq","value":"POST"}' \
+  --action rate_limit --rate-limit-window 60 --rate-limit-requests 5 \
+  --rate-limit-keys ip --rate-limit-algo fixed_window --rate-limit-action rate_limit \
+  --scope yamashitamanato --yes
+```
+
+管理画面では、`pldl` プロジェクトの「Firewall」で確認・変更できる。
+
+### 効いているかの確かめ方
+
+本番の `/api/submit-contact` に本文の無い POST を続けて送る。5 回目までは API が 400（「送信内容を読み取れませんでした」）を返し、6 回目から 429 になる。メールは送られない。
+
+```bash
+for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w '%{http_code}\n' -X POST https://pldl.or.jp/api/submit-contact; done
+```
+
+自分の IP が 1 分ほどフォームから送れなくなるので、確かめた直後に本番のフォームを試さない。

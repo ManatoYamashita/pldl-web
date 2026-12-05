@@ -39,10 +39,17 @@ async function submitContact(prev: FormState, formData: FormData): Promise<FormS
     };
   }
   try {
-    const res: { status: string; message?: string; field?: ContactField } = await fetch(
-      '/api/submit-contact',
-      { method: 'POST', body: formData },
-    ).then((r) => r.json());
+    const response = await fetch('/api/submit-contact', { method: 'POST', body: formData });
+    // Vercel WAF のレート制限は API に届く前に JSON ではない 429 を返す
+    if (response.status === 429) {
+      return {
+        status: 'error',
+        message:
+          '短い時間に続けて送信されたため、受け付けられませんでした。1 分ほど待ってからもう一度お試しください。',
+        attempt,
+      };
+    }
+    const res: { status: string; message?: string; field?: ContactField } = await response.json();
     if (res.status === 'error') {
       return {
         status: 'error',

@@ -65,7 +65,7 @@ docs/
 
 - **[contact-spam-protection.md](./dev/contact-spam-protection.md)** - お問い合わせフォームのスパム対策
   - Cloudflare Turnstile の仕組み、API の挙動、環境変数、初期設定の手順、プライバシーポリシーへの記載
-  - Vercel WAF のレート制限ルールの設定手順
+  - Vercel WAF のレート制限ルール（設定値、CLI での確認・変更、効いているかの確かめ方）
 
 - **[domain-setup.md](./dev/domain-setup.md)** - カスタムドメイン設定ガイド
   - Vercel × さくらドメインの設定構成
