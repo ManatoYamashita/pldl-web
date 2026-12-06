@@ -37,9 +37,10 @@ type Options = {
   fetchImpl?: typeof fetch;
 };
 
-const EMAIL_PATTERN = /[^\s@<>()[\]"'、。，．]+@[^\s@<>()[\]"'、。，．]+\.[A-Za-z]{2,}/g;
-// ハイフンや空白で区切った 10〜11 桁、+81 始まりも含める。郵便番号（7 桁）は対象外
-const PHONE_PATTERN = /(?:\+81[-\s]?|0)\d{1,4}[-\s(（]?\d{1,4}[-\s)）]?\d{3,4}/g;
+// 日本語の文に続けて書かれても前後の文を巻き込まないよう、ASCII の文字だけをアドレスとみなす
+const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+// ハイフンや空白で区切った 10〜11 桁、+81 始まりも含める。前後に数字が続くもの（金額など）と郵便番号（7 桁）は対象外
+const PHONE_PATTERN = /(?<!\d)(?:\+81[-\s]?|0)\d{1,4}[-\s(（]?\d{1,4}[-\s)）]?\d{3,4}(?!\d)/g;
 
 // Gemini API の無料枠の規約は個人情報を送らないことを求めるため、本文の連絡先を伏せる
 export function maskContactText(text: string) {
