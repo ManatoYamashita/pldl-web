@@ -125,7 +125,7 @@ openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET production --sens
 - 統合ログインのシステムユーザーのトークンで、`/<IG_ID>/media` の `caption`・`media_type`・`media_url`・`permalink`・`timestamp`・カルーセルの `children` が読める
 - `media_url` は `scontent-*.cdninstagram.com` の署名付き URL で、期限（`oe=`）がある
 - Global Config（Edge Config から改名）のストアの上限は 1MB（Hobby も同じ）。記録は 1 件 100 バイト程度
-- Vercel Functions の `maxDuration` は、Fluid compute の既定値が 300 秒（Hobby は 300 秒が上限、Pro は 800 秒まで）。チーム `yamashitamanato` は Hobby プラン（2026-11-28 に Pro から切り替え）
+- Vercel Functions の `maxDuration` は、Fluid compute の既定値が 300 秒（Hobby は 300 秒が上限、Pro は 800 秒まで）。チーム `yamashitamanato` は Pro プラン
 - Vercel Schedules は `vercel.json` の `schedules` で定義する。`path` ターゲットは既定が POST なので `requestMethod: "GET"` が必要。失敗してもリトライは無い。実行は重なったり重複して届いたりし得るが、取り込みは Global Config の記録で二重にならない。Hobby の jitter は 15 分固定で、実行は請求期間ごとに 5,000 回まで
 - microCMS の `POST /api/v1/{endpoint}?status=draft` で下書きを作れる。画像のフィールドには、同じサービスにアップロード済みの画像の URL を渡す。省いたフィールドにはスキーマの初期値が入らない
 
