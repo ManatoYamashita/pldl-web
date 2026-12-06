@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "schedules": {
     "instagram-import": {
-      "schedule": "0 10 * * *",
+      "schedule": "0 10,15 * * *",
       "timezone": "Asia/Tokyo",
       "path": "/api/cron/instagram-import",
       "requestMethod": "GET"

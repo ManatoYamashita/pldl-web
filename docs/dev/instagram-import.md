@@ -1,6 +1,6 @@
 # Instagram の投稿から活動レポートの下書きを作る
 
-1 日 1 回 Instagram を見に行き、新しい投稿から microCMS の活動レポート（`reports`）の**下書き**を作る。公開はしない。運営者が下書きを確かめて公開する。
+1 日 2 回（10:00・15:00 JST）Instagram を見に行き、新しい投稿から microCMS の活動レポート（`reports`）の**下書き**を作る。公開はしない。運営者が下書きを確かめて公開する。
 
 逆向き（サイト → Instagram）の自動投稿は [sns-autopost.md](./sns-autopost.md)。Meta のアプリ、トークン、Global Config はそちらと共有している。
 
@@ -20,13 +20,14 @@
 | カテゴリ | 「活動レポート」（`reports`）に固定 | Instagram の投稿にはカテゴリが無い。違えば運営者が下書きで直す |
 | 画像 | 1 枚目をサムネイル、2 枚目以降は本文の末尾 | 投稿と同じ内容を残す |
 | 取り込む範囲 | 動かし始めた後の新しい投稿だけ | 過去の投稿で下書きが大量にできるのを防ぐ |
+| 取り込みの間隔 | 1 日 2 回（10:00・15:00 JST） | Instagram の Webhook には投稿の公開を知らせるフィールドが無い（comments・mentions・messages 系・story_insights など）ので、見に行くしかない。午前と午後に 1 回ずつ見る |
 | 動画・リール | 取り込まない | microCMS の画像のアップロード API は Hobby プランでは画像だけ。カルーセルの中の動画も飛ばす |
 | microCMS の API キー | 表示用の `MICROCMS_API_KEY` に書き込み権限を足す | Hobby プランはキーが 2 つまで。キーはサーバーでしか使わない |
 
 ## 仕組み
 
 ```
-Vercel Schedules（毎日 10:00 JST。10:00〜10:15 のあいだに実行される。vercel.json の `schedules`）
+Vercel Schedules（毎日 10:00 と 15:00 JST。Pro の jitter の既定値で、それぞれ 1 分以内に始まる。vercel.json の `schedules`）
   → GET /api/cron/instagram-import（Authorization: Bearer CRON_SECRET）
       1. 初回は「この日時より後を取り込む」目印（ig_import_since）を置いて終わる
       2. Instagram の最新 25 件を取得し、目印より後の投稿だけを古い順に見る
@@ -62,10 +63,10 @@ Global Config に投稿ごとの記録を置く。自動投稿と同じく、`cr
 | なし | まだ取り込んでいない | 取り込む |
 | `pending` | 取り込み中 | 10 分より古ければ取り込み直す |
 | `imported`（`contentId` 付き） | 下書きを作った | 何もしない |
-| `failed`（`attempts` 付き） | 失敗した | 3 回失敗するまで、翌日以降に取り込み直す |
+| `failed`（`attempts` 付き） | 失敗した | 3 回失敗するまで、次の実行で取り込み直す |
 
-- 1 回の実行で取り込むのは 5 件まで。残りは翌日に回す。実行開始から 200 秒を過ぎたら新しい投稿に手を付けない（`maxDuration` は 300 秒）
-- 下書きを作ったあとで記録の書き込みに失敗すると `pending` が残り、翌日にもう一度下書きができる。重複した下書きは運営者が消す
+- 1 回の実行で取り込むのは 5 件まで。残りは次の実行に回す。実行開始から 200 秒を過ぎたら新しい投稿に手を付けない（`maxDuration` は 300 秒）
+- 下書きを作ったあとで記録の書き込みに失敗すると `pending` が残り、次の実行でもう一度下書きができる。重複した下書きは運営者が消す
 - 画像をアップロードしたあとで下書きの作成に失敗すると、画像だけが microCMS のメディアに残る
 
 ### 行き来しないための約束
@@ -103,7 +104,7 @@ openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET production --sens
 
 ### 3. 動かし始める
 
-マージして本番にデプロイすると、翌日の 10:00（JST）のスケジュールで `ig_import_since` が置かれる。取り込みはその後の投稿から。
+マージして本番にデプロイすると、次の 10:00 か 15:00（JST）の実行で `ig_import_since` が置かれる。取り込みはその後の投稿から。
 
 すぐに目印を置きたいときは、Vercel の Project > Schedules から「Run Schedule」で手動実行する（または `vercel schedules invoke instagram-import`）。
 
@@ -126,7 +127,7 @@ openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET production --sens
 - `media_url` は `scontent-*.cdninstagram.com` の署名付き URL で、期限（`oe=`）がある
 - Global Config（Edge Config から改名）のストアの上限は 1MB（Hobby も同じ）。記録は 1 件 100 バイト程度
 - Vercel Functions の `maxDuration` は、Fluid compute の既定値が 300 秒（Hobby は 300 秒が上限、Pro は 800 秒まで）。チーム `yamashitamanato` は Pro プラン
-- Vercel Schedules は `vercel.json` の `schedules` で定義する。`path` ターゲットは既定が POST なので `requestMethod: "GET"` が必要。失敗してもリトライは無い。実行は重なったり重複して届いたりし得るが、取り込みは Global Config の記録で二重にならない。Hobby の jitter は 15 分固定で、実行は請求期間ごとに 5,000 回まで
+- Vercel Schedules は `vercel.json` の `schedules` で定義する。`path` ターゲットは既定が POST なので `requestMethod: "GET"` が必要。失敗してもリトライは無い。実行は重なったり重複して届いたりし得るが、取り込みは Global Config の記録で二重にならない。jitter は Pro が 1〜15 分（既定 1 分）、Hobby は 15 分固定。Hobby は実行が請求期間ごとに 5,000 回まで、間隔は 15 分以上（Hobby に移ると、それより短い間隔のスケジュールは消される）
 - microCMS の `POST /api/v1/{endpoint}?status=draft` で下書きを作れる。画像のフィールドには、同じサービスにアップロード済みの画像の URL を渡す。省いたフィールドにはスキーマの初期値が入らない
 
 ## 本番での動作確認（2026-11-28）
