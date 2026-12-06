@@ -1,4 +1,4 @@
-// Instagram の新しい投稿から、microCMS の活動レポートの下書きを作る（1 日 1 回の Cron から呼ぶ）。
+// Instagram の新しい投稿から、microCMS の活動レポートの下書きを作る（1 日 2 回の Vercel Schedules から呼ぶ）。
 // 取り込んだかどうかを投稿ごとに Global Config へ記録し、同じ投稿から二重に下書きを作らない。
 // 下書きは「Instagramに投稿する」をオフにして作るので、運営者が公開しても Instagram には投稿し直さない。
 import {

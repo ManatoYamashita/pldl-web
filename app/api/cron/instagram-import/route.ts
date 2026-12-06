@@ -1,4 +1,4 @@
-// Vercel Cron（1 日 1 回）から呼ばれ、Instagram の新しい投稿から活動レポートの下書きを作る。
+// Vercel Schedules（1 日 2 回）から呼ばれ、Instagram の新しい投稿から活動レポートの下書きを作る。
 // Vercel は CRON_SECRET を Authorization ヘッダーに付けて呼ぶので、それ以外のリクエストは断る。
 import { NextRequest, NextResponse } from 'next/server';
 import { importInstagramPosts, type ImportResult } from '@/app/_libs/sns/instagram-import';

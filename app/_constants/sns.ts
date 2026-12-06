@@ -38,7 +38,7 @@ export const GLOBAL_CONFIG_KEYS = {
 
 // ---- Instagram の投稿 → 活動レポートの下書き ----
 
-// 1 回の取得で見る件数（新しい順）。Cron は 1 日 1 回なので、1 日の投稿数より十分に多くする
+// 1 回の取得で見る件数（新しい順）。実行の間隔（最長で 19 時間）の投稿数より十分に多くする
 export const INSTAGRAM_IMPORT_FETCH_LIMIT = 25;
 
 // 1 回の実行で取り込む投稿の上限。残りは次の実行で取り込む
@@ -50,7 +50,7 @@ export const INSTAGRAM_IMPORT_TIME_BUDGET_MS = 200 * 1000;
 // カルーセルから取り込む画像の上限
 export const INSTAGRAM_IMPORT_MAX_IMAGES = 10;
 
-// 失敗した投稿を取り込み直す回数の上限（1 日 1 回なので、最大でこの日数だけ試す）
+// 失敗した投稿を取り込み直す回数の上限（1 日 2 回の実行で、最大でこの回数だけ試す）
 export const INSTAGRAM_IMPORT_MAX_ATTEMPTS = 3;
 
 // 下書きに付けるカテゴリ（microCMS の「活動レポート」）。運営者が公開前に直す
