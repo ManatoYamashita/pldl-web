@@ -10,6 +10,7 @@ import {
   type ContactField,
   type ContactFileMimeType,
 } from '@/app/_constants/contact';
+import { formatScreeningResult, screenContact } from '@/app/_libs/contact-screening';
 import { detectContactFileType } from '@/app/_libs/file-type';
 import { sendMail } from '@/app/_libs/mailer';
 import { TURNSTILE_RESPONSE_FIELD, verifyTurnstileToken } from '@/app/_libs/turnstile';
@@ -136,6 +137,13 @@ export async function POST(request: NextRequest) {
   // 属性テキスト組み立て
   const attributeText = attribute === 'その他' ? `その他（${attributeOther}）` : attribute;
 
+  // GEMINI_API_KEY が未設定の環境（ローカル・Preview）では判定を飛ばす
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  const screening = geminiApiKey
+    ? await screenContact({ apiKey: geminiApiKey, message, attribute: attributeText, email })
+    : null;
+  const subjectPrefix = screening?.ok && screening.flagged ? '【営業の可能性】' : '';
+
   // メール本文
   const text = [
     'お問い合わせがありました。',
@@ -145,12 +153,14 @@ export async function POST(request: NextRequest) {
     `【メールアドレス】${email}`,
     `【メッセージ】${message}`,
     `【添付ファイル】${attachment ? attachment.filename : 'なし'}`,
+    '',
+    `【自動判定】${formatScreeningResult(screening)}`,
   ].join('\n');
 
   // SMTP送信
   try {
     await sendMail({
-      subject: `【お問い合わせ】${lastname} ${firstname}様より`,
+      subject: `${subjectPrefix}【お問い合わせ】${lastname} ${firstname}様より`,
       text,
       attachments: attachment ? [attachment] : [],
     });

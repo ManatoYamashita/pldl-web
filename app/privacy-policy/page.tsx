@@ -141,6 +141,24 @@ export default function Page() {
           </a>
           をご覧ください。
         </p>
+        <p className={styles.text}>
+          お問い合わせフォームでは、営業や宣伝を目的とした送信を見分けるために、Google LLC
+          が提供する「Gemini
+          API」を使用しています。お問い合わせのメッセージ・属性・メールアドレスのドメイン（「@」より後ろの部分）を
+          Google
+          に送信します。お名前とメールアドレスの「@」より前の部分は送信せず、メッセージに含まれるメールアドレスと電話番号は伏せてから送信します。送信された情報は
+          Google のプライバシーポリシーと Gemini API の利用規約に基づいて管理され、Google
+          のサービスの改善に使われることがあります。詳しくは
+          <a
+            className={styles.link}
+            href="https://policies.google.com/privacy?hl=ja"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google のプライバシーポリシー
+          </a>
+          をご覧ください。
+        </p>
       </section>
 
       <section className={styles.section}>
@@ -177,6 +195,8 @@ export default function Page() {
         2026年11月23日 改定
         <br />
         2026年12月4日 改定
+        <br />
+        2026年12月6日 改定
       </p>
     </div>
   );
