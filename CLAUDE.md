@@ -61,6 +61,12 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=xxxxxxxxxx  # Cloudflare Turnstile のサイト�
 TURNSTILE_SECRET_KEY=xxxxxxxxxx            # シークレットキー。未設定なら API は検証を飛ばす
 ```
 
+お問い合わせの営業の判定（任意。Vercel の Production にだけ設定する。詳細: [`docs/dev/contact-spam-protection.md`](./docs/dev/contact-spam-protection.md#営業の判定gemini-decisions-api)）:
+
+```bash
+GEMINI_API_KEY=xxxxxxxxxx            # Gemini API のキー。未設定なら判定を飛ばす
+```
+
 Instagram 自動投稿（任意。`INSTAGRAM_USER_ID` か `INSTAGRAM_ACCESS_TOKEN` が無ければスキップする。詳細: [`docs/dev/sns-autopost.md`](./docs/dev/sns-autopost.md)）:
 
 ```bash
@@ -274,7 +280,7 @@ PLDLのデザインシステムは `docs/design.md` で管理されています�
 - 添付のファイル名は 100 文字以内で、制御文字と `/` `\` を含まないこと
 - Cloudflare Turnstile のトークンを検証する（`app/_libs/turnstile.ts`）。`TURNSTILE_SECRET_KEY` が未設定なら飛ばす。Cloudflare に届かないときは 503 を返し、メールを送らない
 
-スパム対策は Turnstile（コード）と Vercel WAF のレート制限（ファイアウォールのルール。IP ごとに 60 秒 5 回で、超えると 429）の 2 つ。フォームは 429 を受けると 1 分ほど待つよう表示する。本文を読めないリクエスト（本文が無い・multipart でない）には API が 400 を返す。詳細: [`docs/dev/contact-spam-protection.md`](./docs/dev/contact-spam-protection.md)
+スパム対策は Turnstile（コード）と Vercel WAF のレート制限（ファイアウォールのルール。IP ごとに 60 秒 5 回で、超えると 429）の 2 つ。フォームは 429 を受けると 1 分ほど待つよう表示する。本文を読めないリクエスト（本文が無い・multipart でない）には API が 400 を返す。人が手で送る営業は、Gemini Decisions API（`app/_libs/contact-screening.ts`）で判定し、営業・スパムの確率が高ければ件名の先頭に `【営業の可能性】` を付ける（送信は止めない。判定に失敗しても印を付けずに送る）。判定に送るのはメッセージ・属性・メールアドレスのドメインだけで、氏名とメールアドレスの `@` より前は送らない。詳細: [`docs/dev/contact-spam-protection.md`](./docs/dev/contact-spam-protection.md)
 
 上限と選択肢は `app/_constants/contact.ts` にまとめ、フォームと API で共有している。添付の上限 4MB は、Vercel Functions のリクエストボディ上限（4.5MB）に他の項目の分の余裕を残した値。これを超えるリクエストは API に届く前に Vercel が弾く。
 

@@ -18,7 +18,7 @@ docs/
 ├── dev/                      # 開発関連ドキュメント
 │   ├── analytics.md          # Search Console と Google アナリティクス
 │   ├── ci.md                 # CI とブランチ保護
-│   ├── contact-spam-protection.md # お問い合わせフォームのスパム対策
+│   ├── contact-spam-protection.md # お問い合わせフォームのスパム対策と営業の判定
 │   ├── domain-setup.md       # カスタムドメイン設定ガイド
 │   ├── dependency-security.md # 依存関係のセキュリティ更新ガイド
 │   ├── email-setup.md        # メール送信設定ガイド
@@ -63,9 +63,10 @@ docs/
   - 新しい脆弱性で `audit` が落ちたとき、ジョブ名を変えるときの注意
   - 設定の確認・変更コマンドと緊急時の手順
 
-- **[contact-spam-protection.md](./dev/contact-spam-protection.md)** - お問い合わせフォームのスパム対策
+- **[contact-spam-protection.md](./dev/contact-spam-protection.md)** - お問い合わせフォームのスパム対策と営業の判定
   - Cloudflare Turnstile の仕組み、API の挙動、環境変数、初期設定の手順、プライバシーポリシーへの記載
   - Vercel WAF のレート制限ルール（設定値、CLI での確認・変更、効いているかの確かめ方）
+  - Gemini Decisions API による営業の判定（送る項目と送らない項目、しきい値、失敗時の挙動、無料枠と規約、Gmail のフィルタ）
 
 - **[domain-setup.md](./dev/domain-setup.md)** - カスタムドメイン設定ガイド
   - Vercel × さくらドメインの設定構成
