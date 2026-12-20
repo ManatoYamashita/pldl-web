@@ -3,3 +3,7 @@ allowBuilds:
   unrs-resolver: true
 engineStrict: true
 enablePrePostScripts: true
+overrides:
+  # cheerio 1.2.0（最新）が使う cheerio-select / css-select 5 は css-what ^6 を指定しており、修正版の 8.1.0 に届かない。
+  # 8.x の破壊的変更は ESM 専用になったことだけで、API は同じ。Node.js 26 は CommonJS から ESM を require できる
+  'css-what@<8.1.0': ^8.1.0
