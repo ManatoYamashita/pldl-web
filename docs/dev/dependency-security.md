@@ -77,7 +77,7 @@ pnpm add -D eslint-config-next@^<version>
 
 - pnpm の設定は `pnpm-workspace.yaml` に書く。`.pnpmrc` は読まれない。pnpm 12 はプロジェクトの `.npmrc` からも registry や認証などしか読まず、`engine-strict` などは無視される。設定が効いているかは `pnpm config get <key>` で確認する。
 - `next` を更新すると、同梱の `postcss` / `sharp` も一緒に更新される。この 2 つを個別に上げる必要はない。
-- 推移的依存は、まず `pnpm update <pkg...>` で親の指定範囲内に上げる。修正版が親の範囲外にしかない場合は、先に親パッケージ（例: minimatch なら typescript-eslint）の範囲内の新しい版が修正版を使っていないか `pnpm view <親> dependencies.<pkg>` で確かめる。それでも無理な場合に限り `pnpm.overrides` を使う。
+- 推移的依存は、まず `pnpm update <pkg...>` で親の指定範囲内に上げる。修正版が親の範囲外にしかない場合は、先に親パッケージ（例: minimatch なら typescript-eslint）の範囲内の新しい版が修正版を使っていないか `pnpm view <親> dependencies.<pkg>` で確かめる。それでも無理な場合に限り、`pnpm-workspace.yaml` の `overrides` を使う（pnpm 12 は `package.json` の `pnpm.overrides` を読まない）。キーは `'css-what@<8.1.0': ^8.1.0` のように脆弱な範囲で絞り、親が修正版に追いついたら外す。
 
 ## 対応記録
 
@@ -91,3 +91,4 @@ pnpm add -D eslint-config-next@^<version>
 | 2026-11-21 | Node.js の LTS が 26 系になったため、`engines.node` を `"24.x"` → `"26.x"`、`.node-version` を 24.22.3 → 26.13.1 に上げた。Vercel は Node.js 26 を正式にサポートしている | #50 |
 | 2026-11-21 | #50 の残作業として、`@types/node` を ^24.1.0 → ^26.6.6 に上げ、Vercel の Project Settings の Node.js Version を 24.x → 26.x に変えた。Preview のビルドログから `will not apply` の警告が消えたことを確認。あわせて未使用の `ParallaxSection` を削除した（PR #53） | #50 |
 | 2026-12-01 | `pnpm audit` で cross-spawn 7.0.6 の critical（GHSA-ghv9-86vm-4v8m。Windows でバッチファイルを起動するときのコマンドインジェクション）を検出し、CI の `audit` が落ちた。eslint だけが使う開発時のみの依存で、修正版の 7.1.x は eslint の指定範囲（`^7.0.6`）に入るため、`pnpm update cross-spawn` で 7.1.2 に上げた（PR #110）。`pnpm.overrides` は不要。`pnpm audit` は 0 件 | #30 |
+| 2026-12-20 | `pnpm audit` で moderate 4 / low 1。加えて `next@16.5.0` が 2026-12-15 公開の Next.js の advisory（high 5 / moderate 3、修正版 16.5.2。GitHub Advisory Database に未登録で `pnpm audit` には出ない）の対象だった。next・eslint-config-next 16.5.0 → 16.5.3、semver 6.3.1 → 6.3.2・minimatch 11.0.9 → 11.0.18（`pnpm update`）。css-what 6.2.2 → 8.1.0 は、cheerio 1.2.0（最新）の依存が `^6` を指定しているため `pnpm-workspace.yaml` の `overrides` で上げた（8.x の破壊的変更は ESM 専用化だけ）。`pnpm audit` は 0 件 | #146 |
